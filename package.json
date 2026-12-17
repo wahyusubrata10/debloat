@@ -1,0 +1,8 @@
+{
+  "name": "kalender-bali-pwa",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/run-all.mjs"
+  }
+}
