@@ -12,7 +12,7 @@ import { esc, toast, shareFile, confirmDialog, isIOS, isStandalone, hm, fmtDate,
 import { rahinanIcs } from './rahinan.js';
 import { agendaIcs } from './agenda.js';
 
-export const APP_VERSION = '1.3.0';
+export const APP_VERSION = '1.4.0';
 
 export function triSandyaIcs(times) {
   const names = ['Pagi', 'Siang', 'Sore'];

@@ -3,6 +3,7 @@ import { settings, onChange } from './store.js';
 import { resetCache } from './cal.js';
 import { closeAllSheets, isIOS, isStandalone, esc, GEAR, morphChildren, layoutSegmented } from './ui.js';
 import { mountFestivals } from './festival.js';
+import { icon } from './icons.js';
 import * as today from './views/today.js';
 import * as calendar from './views/calendar.js';
 import * as rahinan from './views/rahinan.js';
@@ -36,14 +37,20 @@ function parseHash() {
 // API untuk view mengatur header.
 export const shell = {
   setTitle(t, sub = '') { if ($title.textContent !== t) $title.textContent = t; if ($sub.textContent !== sub) $sub.textContent = sub; },
+  // Tombol Cari selalu ada di kanan atas (kecuali Pengaturan).
   setActions(html, onClick) {
-    if ($actions.innerHTML !== html) $actions.innerHTML = html;
-    $actions.onclick = onClick || null;
+    const full = (parseHash().name === 'pengaturan' ? '' : SEARCH_BTN) + html;
+    if ($actions.innerHTML !== full) $actions.innerHTML = full;
+    $actions.onclick = (e) => {
+      if (e.target.closest('[data-top=search]')) { import('./search.js').then((m) => m.openSearch()); return; }
+      onClick?.(e);
+    };
   },
   // Render ulang tampilan aktif tanpa kedip: DOM lama di-"morph" agar transisi CSS tetap jalan.
   rerender() { render('update'); },
 };
 
+const SEARCH_BTN = `<button class="icon-btn" data-top="search" aria-label="Cari">${icon('cari')}</button>`;
 const ORDER = ['hari-ini', 'kalender', 'rahinan', 'dewasa', 'agenda', 'pengaturan'];
 const HANDLERS = ['onclick', 'onchange', 'oninput', 'ontouchstart', 'ontouchmove', 'ontouchend', 'ontouchcancel', 'onkeydown'];
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;

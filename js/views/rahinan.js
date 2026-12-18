@@ -91,7 +91,7 @@ export function render(root, _params, shell) {
     const r = e.target.closest('[data-r]');
     if (r) { range = +r.dataset.r; shell.rerender(); return; }
     const d = e.target.closest('[data-ed]');
-    if (d) { openDay(+d.dataset.ed); return; }
+    if (d) { openDay(+d.dataset.ed, { from: d.querySelector('.date-badge') || d }); return; }
     if (e.target.closest('[data-act=ics]')) {
       const { ics, count } = rahinanIcs(from, Math.round(range * 30.44) + 1);
       const res = await shareFile(`rahinan-kalender-bali-${fmtDate(from, { weekday: false, short: true }).replaceAll(' ', '-')}.ics`, ics, 'text/calendar');

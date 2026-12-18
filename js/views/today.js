@@ -9,6 +9,7 @@ import { CATEGORY } from '../rahinan.js';
 import { FESTIVAL, festivalOf } from '../festival.js';
 import { skyParts, moonSvg, PANCAWARA_DIR, pancawaraDot } from '../sky.js';
 import { festivalCountdown, countdownCard, openCountdown } from '../countdown.js';
+import { cardKindFor } from '../card.js';
 
 let timer = null;
 
@@ -58,7 +59,7 @@ export function heroHtml(info, t, st, reg, forceKind = null) {
       ${st.endagSurya && reg ? `<div class="note">${t.beforeSunrise
         ? `Sebelum matahari terbit (${hm(t.sunrise)} ${esc(reg.tz)}) — menurut Endag Surya masih terhitung hari ${esc(wetonLabel(info.pawukon))}.`
         : `Matahari terbit ${hm(t.sunrise)} ${esc(reg.tz)} · pergantian hari Bali mengikuti Endag Surya.`}</div>` : ''}
-      <button class="more" data-day="${t.bali}">Detail ›</button>
+      <div class="fest-acts"><button class="more" data-card="${esc(cardKindFor(info) || '')}">${icon('jepun')} Kartu Ucapan</button><button class="more" data-day="${t.bali}">Detail ›</button></div>
     </section>`;
   }
   const r = reg || region();
@@ -129,8 +130,10 @@ export function render(root, _params, shell) {
   `;
   root.onclick = (e) => {
     if (cd && e.target.closest('[data-countdown]')) { openCountdown(cd, t.bali, openDay); return; }
+    const cc = e.target.closest('[data-card]');
+    if (cc) { import('../card.js').then((m) => m.openCard({ kind: cc.dataset.card || 'GALUNGAN_KUNINGAN', ed: t.bali })); return; }
     const d = e.target.closest('[data-day]');
-    if (d) { openDay(+d.dataset.day); return; }
+    if (d) { openDay(+d.dataset.day, { from: d.classList.contains('more') ? d.closest('.hero') : d.querySelector('.date-badge') || d }); return; }
     if (e.target.closest('[data-act=dismiss]')) { setSettings({ installDismissed: true }); shell.rerender(); return; }
     const ag = e.target.closest('[data-agenda]');
     if (ag) import('./agenda.js').then((m) => m.openAgendaItem(ag.dataset.agenda, ag.dataset.id, +ag.dataset.ed));

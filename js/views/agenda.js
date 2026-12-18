@@ -136,12 +136,14 @@ export function openAgendaItem(type, id, ed) {
       <div class="section-title">Otonan Berikutnya</div>
       <ul class="list">${occ.map((x) => `<li><button class="row" data-day="${x.ed}"><span class="grow"><span class="title">${esc(fmtDate(x.ed))}</span><div class="meta">${x.n != null ? `Otonan ke-${x.n}` : 'Otonan'} · ${esc(dayInfo(x.ed).saka.lunarText)}</div></span><span class="end">${esc(relDays(x.ed, t.bali))}</span></button></li>`).join('')}</ul>
       ${cl ? checklistHtml(cl, target) : ''}
+      <button class="btn block mt12 card-cta" data-act="card">${icon('jepun')} Kartu Ucapan Otonan</button>
       <div class="btn-row"><button class="btn danger" data-act="del">Hapus</button><button class="btn" data-act="ics">.ics</button><button class="btn primary" data-act="edit">Ubah</button></div>`, {
       onMount(body, close) {
         bindChecklist(body);
         body.addEventListener('click', async (e) => {
-          const day = e.target.closest('[data-day]'); if (day) { (await import('./day.js')).openDay(+day.dataset.day); return; }
+          const day = e.target.closest('[data-day]'); if (day) { (await import('./day.js')).openDay(+day.dataset.day, { from: day }); return; }
           const a = e.target.closest('[data-act]')?.dataset.act;
+          if (a === 'card') { const x = occ.find((q) => q.ed === target) || occ[0]; (await import('../card.js')).openCard({ kind: 'OTONAN', ed: x.ed, name: o.name, n: x.n }); return; }
           if (a === 'edit') { close(); openOtonanForm(o); }
           if (a === 'ics') { const ev = occ.map((x) => ({ uid: `OTONAN-${o.uuid}-${isoOf(x.ed)}@kalenderbali.pwa`, date: isoOf(x.ed), title: `Otonan ${o.name}`, description: `${x.n != null ? 'Otonan ke-' + x.n + ' · ' : ''}${wetonLabel(dayInfo(x.ed).pawukon)}`, reminders: o.reminderEnabled === false ? [] : csv(o.reminderDaysCsv), hour: 7 })); await shareFile(`otonan-${o.name}.ics`, buildIcs(`Otonan ${o.name}`, ev), 'text/calendar'); }
           if (a === 'del' && await confirmDialog(`Hapus profil otonan "${o.name}"?`, { ok: 'Hapus', danger: true })) { remove('otonan', o.uuid); close(); toast('Profil dihapus'); rerender(); }

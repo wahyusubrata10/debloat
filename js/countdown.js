@@ -4,6 +4,7 @@
 import { dayInfo } from './cal.js';
 import { FESTIVAL } from './festival.js';
 import { esc, fmtDate, relDays, sheet } from './ui.js';
+import { icon } from './icons.js';
 
 const GAL_TYPES = ['TUMPEK_WARIGA', 'SUGIHAN_JAWA', 'SUGIHAN_BALI', 'PENYEKEBAN', 'PENYAJAN', 'PENAMPAHAN_GALUNGAN', 'GALUNGAN',
   'UMANIS_GALUNGAN', 'PEMARIDAN_GURU', 'ULIHAN', 'PEMACEKAN_AGUNG', 'PENAMPAHAN_KUNINGAN', 'KUNINGAN'];
@@ -87,11 +88,13 @@ export function openCountdown(cd, today, openDay) {
     return `<li class="tl-row ${st}${['GALUNGAN', 'KUNINGAN', 'NYEPI'].includes(s.type) ? ' main' : ''}">${s.ed != null ? `<button class="row" data-day="${s.ed}">${inner}</button>` : `<div class="row static">${inner}</div>`}</li>`;
   }).join('');
   sheet(cd.title, `<ul class="list timeline">${rows}</ul>
+    <button class="btn block mt12 card-cta" data-card>${icon('jepun')} Kirim Kartu Ucapan ${cd.kind === 'NYEPI' ? 'Nyepi' : 'Galungan & Kuningan'}</button>
     <p class="small muted center mt12">Ketuk tahap untuk melihat rincian harinya.</p>`, {
     onMount(body, close) {
-      body.addEventListener('click', (e) => {
+      body.addEventListener('click', async (e) => {
+        if (e.target.closest('[data-card]')) { (await import('./card.js')).openCard({ kind: cd.kind === 'NYEPI' ? 'NYEPI' : 'GALUNGAN_KUNINGAN', ed: cd.target }); return; }
         const d = e.target.closest('[data-day]');
-        if (d) { close(); openDay(+d.dataset.day); }
+        if (d) openDay(+d.dataset.day, { from: d });
       });
     },
   });

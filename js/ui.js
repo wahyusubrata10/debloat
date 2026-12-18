@@ -35,11 +35,11 @@ export function toast(msg, ms = 2600) {
 
 // Bottom sheet modal. render(bodyEl, close) mengisi isi. Mengembalikan fungsi close.
 let sheetStack = [];
-export function sheet(title, html, { onMount, wide = false } = {}) {
+export function sheet(title, html, { onMount, wide = false, full = false, from = null } = {}) {
   const wrap = document.createElement('div');
   wrap.className = 'sheet-wrap';
   wrap.innerHTML = `<div class="sheet-backdrop"></div>
-    <section class="sheet${wide ? ' wide' : ''}" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+    <section class="sheet${wide ? ' wide' : ''}${full ? ' full' : ''}" role="dialog" aria-modal="true" aria-label="${esc(title)}">
       <div class="sheet-grip" aria-hidden="true"></div>
       <header class="sheet-head"><h2>${esc(title)}</h2><button class="icon-btn sheet-close" aria-label="Tutup">${icon('close')}</button></header>
       <div class="sheet-body">${html}</div>
@@ -54,6 +54,8 @@ export function sheet(title, html, { onMount, wide = false } = {}) {
     if (closed) return;
     closed = true;
     wrap.classList.add('closing');
+    wrap.classList.remove('morph');
+    sh.style.clipPath = ''; sh.style.background = ''; sh.style.transition = '';
     sh.style.transform = ''; bd.style.opacity = '';
     wrap.classList.remove('open');
     sheetStack = sheetStack.filter((c) => c !== close);
@@ -93,9 +95,39 @@ export function sheet(title, html, { onMount, wide = false } = {}) {
   };
   sh.addEventListener('touchend', end);
   sh.addEventListener('touchcancel', end);
-  requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('open')));
+  const morph = from && from.isConnected && !matchMedia('(prefers-reduced-motion: reduce)').matches && from.getBoundingClientRect().width > 0;
+  if (morph) morphFrom(from, wrap, sh);
+  else requestAnimationFrame(() => requestAnimationFrame(() => wrap.classList.add('open')));
   if (onMount) onMount(body, close);
   return close;
+}
+
+// "Tanggal mengembang": lembar terbuka dari kotak sumber (sel tanggal / lencana) — clip-path melebar
+// dari posisi sumber hingga penuh, warnanya berpindah dari warna sumber ke latar lembar.
+function morphFrom(src, wrap, sh) {
+  const r0 = src.getBoundingClientRect();
+  let bg = getComputedStyle(src).backgroundColor;
+  if (!bg || bg === 'transparent' || /rgba\(.*,\s*0\)$/.test(bg)) bg = getComputedStyle(document.documentElement).getPropertyValue('--surface');
+  const rad = parseFloat(getComputedStyle(src).borderTopLeftRadius) || 14;
+  wrap.classList.add('morph');
+  const r1 = sh.getBoundingClientRect();
+  const t = Math.max(0, r0.top - r1.top), l = Math.max(0, r0.left - r1.left);
+  const r = Math.max(0, r1.right - r0.right), b = Math.max(0, r1.bottom - r0.bottom);
+  sh.style.transition = 'none';
+  sh.style.clipPath = `inset(${t}px ${r}px ${b}px ${l}px round ${rad}px)`;
+  sh.style.background = bg;
+  src.classList.add('morph-src');
+  void sh.offsetWidth;
+  requestAnimationFrame(() => {
+    sh.style.transition = 'clip-path .56s var(--spring), background-color .45s ease .05s';
+    sh.style.clipPath = 'inset(0px 0px 0px 0px round 26px 26px 0px 0px)';
+    sh.style.background = '';
+    wrap.classList.add('open');
+    setTimeout(() => {
+      src.classList.remove('morph-src');
+      if (!wrap.classList.contains('closing')) { sh.style.transition = ''; sh.style.clipPath = ''; }
+    }, 600);
+  });
 }
 export const closeAllSheets = () => [...sheetStack].forEach((c) => c());
 

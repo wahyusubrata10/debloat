@@ -326,3 +326,6 @@ export function mountFestivals(root) {
   }
   kick();
 }
+
+// Gambar adegan hero ke konteks apa pun (dipakai Kartu Ucapan).
+export function drawHero(kind, ctx, w, h, t = 0.15, grow = 1) { HERO[kind]?.(ctx, w, h, t, grow); }

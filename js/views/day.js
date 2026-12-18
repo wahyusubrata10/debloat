@@ -12,6 +12,7 @@ import { PENGALANTAKA_LABEL } from '../engine.js';
 import { openDewasaDetail } from './dewasa.js';
 import { applicantsFor } from './dewasa.js';
 import { openEventForm } from './agenda.js';
+import { cardKindFor } from '../card.js';
 
 export function rahinanChip(r) {
   const c = CATEGORY[r.category];
@@ -99,6 +100,7 @@ function dayContent(ed) {
       ${kv('Ngunaratri', s.ngunaratri ? 'Ya' : 'Tidak')}
       ${kv('Pengalantaka', PENGALANTAKA_LABEL[st.pengalantaka])}
     </div></div>
+    ${cardKindFor(info) ? `<button class="btn block mt12 card-cta no-print" data-act="card">${icon('jepun')} Kirim Kartu Ucapan</button>` : ''}
     <div class="btn-row no-print">
       <button class="btn" data-act="ics">Simpan ke Kalender</button>
       <button class="btn primary" data-act="add">Tambah Acara</button>
@@ -112,10 +114,11 @@ const navHtml = (ed) => `<div class="day-nav no-print">
     <span class="dn-hint" aria-hidden="true">geser untuk pindah hari</span>
     <button class="dn-btn" data-nav="1" aria-label="Hari berikutnya, ${esc(navLabel(ed + 1))}">${esc(navLabel(ed + 1))} ›</button></div>`;
 
-export function openDay(ed0) {
+export function openDay(ed0, { from = null } = {}) {
   let ed = ed0;
   const title = (e) => fmtDate(e, { short: true });
   sheet(title(ed), `<div class="day-navwrap">${navHtml(ed)}</div><div class="day-page">${dayContent(ed)}</div>`, {
+    from,
     onMount(body, close) {
       const sh = body.closest('.sheet');
       const h2 = sh.querySelector('.sheet-head h2');
@@ -188,10 +191,11 @@ export function openDay(ed0) {
         if (nav) { go(+nav.dataset.nav); return; }
         const info = dayInfo(ed);
         const p = info.pawukon;
-        const kep = e.target.closest('[data-kep]')?.dataset.kep;
-        if (kep) { openDewasaDetail(ed, kep); return; }
+        const kepEl = e.target.closest('[data-kep]');
+        if (kepEl) { openDewasaDetail(ed, kepEl.dataset.kep, { from: kepEl.querySelector('.tile, .badge') || kepEl }); return; }
         const act = e.target.closest('[data-act]')?.dataset.act;
         if (act === 'add') { close(); openEventForm(null, info.iso); }
+        if (act === 'card') { (await import('../card.js')).openCard({ kind: cardKindFor(info), ed }); }
         if (act === 'ics') {
           const events = info.rahinan.length ? info.rahinan.map((r, i) => ({ uid: `${info.iso}-${r.type}-${i}@kalenderbali`, date: info.iso, title: r.title, description: `${r.subtitle || ''}\n${wetonLabel(p)} · ${balineseLine(info)}`.trim(), reminders: [0], hour: 6 }))
             : [{ uid: `${info.iso}-wariga@kalenderbali`, date: info.iso, title: wetonLabel(p), description: balineseLine(info), reminders: [] }];

@@ -4,10 +4,14 @@ import { dayInfo, today, otonanIndex, wetonLabel } from '../cal.js';
 import { KEPERLUAN, RATING, PAKEM, PILLAR, PILLAR_STATE, POLARITY, evaluate, explain } from '../dewasa.js';
 import { settings, setSettings, data } from '../store.js';
 import { esc, fmtDate, sheet, BULAN, HARI_PENDEK, relDays } from '../ui.js';
+import { toEpochDay, daysInMonth, dayOfWeek } from '../engine.js';
 
 let kep = 'PAWIWAHAN';
 let range = 3;
 let showAll = false;
+let mode = 'daftar'; // 'daftar' | 'peta'
+let pm = null; // bulan peta {y, m}
+let mapDir = 0;
 
 export function applicantsFor() {
   const ids = settings().dewasaApplicants || [];
@@ -22,14 +26,16 @@ function evalDay(ed, k) {
 
 export function render(root, params, shell) {
   if (params.k && KEPERLUAN.some((k) => k.id === params.k)) kep = params.k;
+  if (params.v === 'peta' || params.v === 'daftar') mode = params.v;
   const st = settings();
   const t = today();
+  if (!pm) { const d = dayInfo(t.civil); pm = { y: d.y, m: d.m }; }
   const apps = applicantsFor();
   const k = KEPERLUAN.find((x) => x.id === kep);
   const days = Math.round(range * 30.44);
   const results = [];
   const counts = { SANGAT_BAIK: 0, BAIK: 0, KURANG_BAIK: 0, HINDARI: 0 };
-  for (let ed = t.bali; ed < t.bali + days; ed++) {
+  for (let ed = t.bali; mode === 'daftar' && ed < t.bali + days; ed++) {
     const r = evalDay(ed, kep);
     counts[r.ev.rating]++;
     if (showAll || r.ev.rating === 'SANGAT_BAIK' || r.ev.rating === 'BAIK') results.push({ ed, ...r });
@@ -38,9 +44,13 @@ export function render(root, params, shell) {
   const otonan = data().otonan;
   let html = `
     <div class="kep-grid">${KEPERLUAN.map((x) => `<button class="kep ${x.id === kep ? 'on' : ''}" data-k="${x.id}" aria-pressed="${x.id === kep}">${tile(x.icon, x.tone, 'ic')}<span><span class="t">${esc(x.label)}</span><div class="d">${esc(x.desc)}</div></span></button>`).join('')}</div>
+    <div class="segmented view-seg mt12" role="tablist" aria-label="Tampilan hasil">
+      <button data-mode="daftar" role="tab" aria-selected="${mode === 'daftar'}" class="${mode === 'daftar' ? 'on' : ''}">Daftar Hari Baik</button>
+      <button data-mode="peta" role="tab" aria-selected="${mode === 'peta'}" class="${mode === 'peta' ? 'on' : ''}">Peta Sebulan</button>
+    </div>
     <div class="section-title">Opsi</div>
     <div class="card pad stack">
-      <div class="segmented">${[1, 3, 6, 12].map((r) => `<button data-r="${r}" class="${range === r ? 'on' : ''}">${r} bulan</button>`).join('')}</div>
+      ${mode === 'daftar' ? `<div class="segmented">${[1, 3, 6, 12].map((r) => `<button data-r="${r}" class="${range === r ? 'on' : ''}">${r} bulan</button>`).join('')}</div>` : ''}
       <div class="segmented">${Object.entries(PAKEM).map(([id, p]) => `<button data-pakem="${id}" class="${st.pakem === id ? 'on' : ''}">${esc(p.label)}</button>`).join('')}</div>
       <p class="small muted" style="margin:0">${esc(PAKEM[st.pakem].desc)}</p>
       <div>
@@ -49,13 +59,13 @@ export function render(root, params, shell) {
           : '<div class="small muted">Belum ada profil. <a href="#/agenda?tab=otonan">Catat Otonan</a> untuk memperhitungkan otonan pemohon.</div>'}
       </div>
     </div>
-    <div class="res-summary">
+    ${mode === 'peta' ? mapHtml(t, apps) : `<div class="res-summary">
       ${Object.entries(counts).map(([r, c]) => `<div><b class="badge r-${r}" style="font-size:18px;background:none;padding:0">${c}</b><span>${RATING[r].label}</span></div>`).join('')}
     </div>
     <div class="flex between" style="margin:14px 4px 4px">
       <span class="small muted">${showAll ? 'Semua hari' : 'Hanya Utama & Madya (Disarankan AI)'}</span>
       <button class="btn small" data-act="all">${showAll ? 'Saring' : 'Tampilkan Semua'}</button>
-    </div>`;
+    </div>`}`;
   let month = '', open = false;
   for (const { ed, info, ev } of results) {
     const key = `${info.y}-${info.m}`;
@@ -69,12 +79,21 @@ export function render(root, params, shell) {
       <span class="badge r-${ev.rating}">${RATING[ev.rating].label}</span></button></li>`;
   }
   if (open) html += '</ul>';
-  if (!results.length) html += `<div class="card mt12"><div class="empty">${tile('cari', 'terra', 'big')}Tidak ada hari Utama/Madya dalam rentang ini. Coba perpanjang rentang atau tampilkan semua.</div></div>`;
+  if (mode === 'daftar' && !results.length) html += `<div class="card mt12"><div class="empty">${tile('cari', 'terra', 'big')}Tidak ada hari Utama/Madya dalam rentang ini. Coba perpanjang rentang atau tampilkan semua.</div></div>`;
   html += '<p class="small muted center mt16">Panduan Awal: Label dirangkum otomatis dari Lontar Wariga; selaraskan dengan Dauh Ayu, otonan pemohon, dan petunjuk Sulinggih/Pemangku setempat.</p>';
   root.innerHTML = html;
   root.onclick = (e) => {
     const kb = e.target.closest('[data-k]');
-    if (kb) { kep = kb.dataset.k; history.replaceState(null, '', `#/dewasa?k=${kep}`); shell.rerender(); return; }
+    if (kb) { kep = kb.dataset.k; history.replaceState(null, '', `#/dewasa?k=${kep}&v=${mode}`); shell.rerender(); return; }
+    const md = e.target.closest('[data-mode]');
+    if (md) { mode = md.dataset.mode; history.replaceState(null, '', `#/dewasa?k=${kep}&v=${mode}`); shell.rerender(); return; }
+    const mn = e.target.closest('[data-pm]');
+    if (mn) {
+      const dlt = +mn.dataset.pm;
+      if (dlt === 0) { const d = dayInfo(t.civil); mapDir = d.y * 12 + d.m > pm.y * 12 + pm.m ? 1 : -1; pm = { y: d.y, m: d.m }; }
+      else { let m2 = pm.m + dlt, y2 = pm.y; if (m2 < 1) { m2 = 12; y2--; } if (m2 > 12) { m2 = 1; y2++; } pm = { y: y2, m: m2 }; mapDir = dlt; }
+      shell.rerender(); return;
+    }
     const r = e.target.closest('[data-r]');
     if (r) { range = +r.dataset.r; shell.rerender(); return; }
     const pk = e.target.closest('[data-pakem]');
@@ -87,8 +106,57 @@ export function render(root, params, shell) {
     }
     if (e.target.closest('[data-act=all]')) { showAll = !showAll; shell.rerender(); return; }
     const d = e.target.closest('[data-ed]');
-    if (d) openDewasaDetail(+d.dataset.ed, kep);
+    if (d) openDewasaDetail(+d.dataset.ed, kep, { from: d.classList.contains('row') ? d.querySelector('.date-badge') : d });
   };
+  // Peta: geser kiri/kanan untuk pindah bulan.
+  let sx = null, sy = 0;
+  root.ontouchstart = (e) => { if (mode !== 'peta' || !e.target.closest('.dmap')) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; };
+  root.ontouchend = (e) => {
+    if (sx == null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    sx = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) root.querySelector(`[data-pm="${dx < 0 ? 1 : -1}"]`)?.click();
+  };
+}
+
+export function afterRender(root) {
+  const g = root.querySelector('.dmap-grid');
+  if (!g || !mapDir || matchMedia('(prefers-reduced-motion: reduce)').matches) { mapDir = 0; return; }
+  const dir = mapDir; mapDir = 0;
+  g.style.transition = 'none'; g.style.transform = `translateX(${dir * 30}%)`; g.style.opacity = '0';
+  void g.offsetWidth;
+  g.style.transition = 'transform .4s var(--spring), opacity .28s ease'; g.style.transform = ''; g.style.opacity = '';
+}
+
+// Peta Dewasa sebulan: setiap tanggal diwarnai tingkat Dewasa untuk keperluan terpilih.
+function mapHtml(t, apps) {
+  const { y, m } = pm;
+  const first = toEpochDay(y, m, 1), n = daysInMonth(y, m);
+  const ws = settings().weekStart || 0;
+  const lead = (dayOfWeek(first) - ws + 7) % 7;
+  const counts = { SANGAT_BAIK: 0, BAIK: 0, KURANG_BAIK: 0, HINDARI: 0 };
+  const best = [];
+  let cells = '<span class="dm o"></span>'.repeat(lead);
+  for (let d = 1; d <= n; d++) {
+    const ed = first + d - 1;
+    const info = dayInfo(ed);
+    const ev = evaluate(info, kep, apps.map((a) => a.otonIndex), settings().pakem);
+    counts[ev.rating]++;
+    if (ev.rating === 'SANGAT_BAIK' && ed >= t.bali) best.push(ed);
+    const lbl = `${fmtDate(ed)}: ${RATING[ev.rating].label}`;
+    cells += `<button class="dm r-${ev.rating}${ed === t.civil ? ' today' : ''}${ed < t.bali ? ' past' : ''}" data-ed="${ed}" data-key="dm-${ed}" aria-label="${esc(lbl)}">
+      <span class="n">${d}</span><span class="rl">${RATING[ev.rating].label}</span></button>`;
+  }
+  const head = Array.from({ length: 7 }, (_, i) => (i + ws) % 7).map((d) => `<div class="${d === 0 ? 'sun' : ''}">${HARI_PENDEK[d]}</div>`).join('');
+  return `<div class="month-nav mt12">
+      <button class="icon-btn" data-pm="-1" aria-label="Bulan sebelumnya">‹</button>
+      <div class="center"><h2>${BULAN[m - 1]} ${y}</h2><div class="sub2">${esc(KEPERLUAN.find((k) => k.id === kep).label)} · ${esc(PAKEM[settings().pakem].label)}</div></div>
+      <button class="icon-btn" data-pm="1" aria-label="Bulan berikutnya">›</button>
+    </div>
+    <div class="dmap"><div class="cal-head">${head}</div><div class="dmap-grid" data-key="dmg-${y}-${m}">${cells}</div></div>
+    <div class="dmap-legend">${Object.entries(counts).map(([r, c]) => `<span><i class="dm-sw r-${r}"></i>${RATING[r].label} <b>${c}</b></span>`).join('')}</div>
+    ${best.length ? `<div class="section-title">Utama tersisa bulan ini</div><div class="chips">${best.map((ed) => `<button class="chip" data-ed="${ed}">${esc(fmtDate(ed, { short: true, year: false }))}</button>`).join('')}</div>` : ''}
+    <div class="flex between mt12"><span class="small muted">Geser kiri/kanan untuk pindah bulan</span><button class="btn small" data-pm="0">Bulan Ini</button></div>`;
 }
 
 function ruleHtml(r) {
@@ -98,7 +166,7 @@ function ruleHtml(r) {
     <div class="rs">${esc(r.summary)}</div><div class="src">${esc(r.sourceRef)}</div></div>`;
 }
 
-export function openDewasaDetail(ed, k) {
+export function openDewasaDetail(ed, k, { from = null } = {}) {
   const { info, ev } = evalDay(ed, k);
   const apps = applicantsFor();
   const x = explain(ev, info, apps);
@@ -129,6 +197,7 @@ export function openDewasaDetail(ed, k) {
       <button class="btn primary" data-act="save">Simpan sebagai Acara</button>
     </div>`;
   sheet(fmtDate(ed, { short: true }), html, {
+    from,
     onMount(body, close) {
       body.addEventListener('click', async (e) => {
         const a = e.target.closest('[data-act]')?.dataset.act;
