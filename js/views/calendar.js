@@ -10,6 +10,7 @@ import { FESTIVAL, festivalOf } from '../festival.js';
 import { yearHtml } from './year.js';
 import { wheelHtml, bindWheel, rotFor } from './wheel.js';
 import { bindLongPress, closePeek } from '../peek.js';
+import { patraMini } from '../patra.js';
 
 let ym = null;
 let enterDir = 0; // arah animasi masuk bulan baru (-1 / 1)
@@ -208,7 +209,7 @@ function renderMonth(root, shell, t) {
   root.innerHTML = `${viewSeg()}
     <div class="month-nav">
       <button class="icon-btn" data-nav="-1" aria-label="Bulan sebelumnya">‹</button>
-      <div class="center" data-key="title-${y}-${m}"><h2>${BULAN[m - 1]} ${y}</h2><div class="sub2">${esc(wukus.join(' · '))}</div></div>
+      <div class="center" data-key="title-${y}-${m}"><h2>${BULAN[m - 1]} ${y}</h2>${patraMini()}<div class="sub2">${esc(wukus.join(' · '))}</div></div>
       <button class="icon-btn" data-nav="1" aria-label="Bulan berikutnya">›</button>
     </div>
     <div class="flex between no-print" style="margin-bottom:10px">

@@ -13,6 +13,7 @@ import { openDewasaDetail } from './dewasa.js';
 import { applicantsFor } from './dewasa.js';
 import { openEventForm } from './agenda.js';
 import { cardKindFor } from '../card.js';
+import { patraRule } from '../patra.js';
 
 export function rahinanChip(r) {
   const c = CATEGORY[r.category];
@@ -101,6 +102,7 @@ function dayContent(ed) {
       ${kv('Pengalantaka', PENGALANTAKA_LABEL[st.pengalantaka])}
     </div></div>
     ${cardKindFor(info) ? `<button class="btn block mt12 card-cta no-print" data-act="card">${icon('jepun')} Kirim Kartu Ucapan</button>` : ''}
+    ${patraRule('mt16 no-print')}
     <div class="btn-row no-print">
       <button class="btn" data-act="ics">Simpan ke Kalender</button>
       <button class="btn primary" data-act="add">Tambah Acara</button>

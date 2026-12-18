@@ -1,5 +1,5 @@
 // Kalender Bali PWA — shell aplikasi, router & tema.
-import { settings, onChange } from './store.js';
+import { settings, setSettings, onChange } from './store.js';
 import { resetCache } from './cal.js';
 import { closeAllSheets, isIOS, isStandalone, esc, GEAR, morphChildren, layoutSegmented } from './ui.js';
 import { mountFestivals } from './festival.js';
@@ -10,6 +10,8 @@ import * as rahinan from './views/rahinan.js';
 import * as dewasa from './views/dewasa.js';
 import * as agenda from './views/agenda.js';
 import * as pengaturan from './views/settings.js';
+import * as petemon from './views/petemon.js';
+import { data } from './store.js';
 
 const ROUTES = {
   'hari-ini': { view: today, title: 'Hari Ini', tab: 'hari-ini' },
@@ -17,6 +19,7 @@ const ROUTES = {
   rahinan: { view: rahinan, title: 'Rahinan', tab: 'rahinan' },
   dewasa: { view: dewasa, title: 'Dewasa Ayu', tab: 'dewasa' },
   agenda: { view: agenda, title: 'Agenda', tab: 'agenda' },
+  petemon: { view: petemon, title: 'Petemon', tab: 'dewasa' },
   pengaturan: { view: pengaturan, title: 'Pengaturan', tab: null },
 };
 
@@ -51,7 +54,7 @@ export const shell = {
 };
 
 const SEARCH_BTN = `<button class="icon-btn" data-top="search" aria-label="Cari">${icon('cari')}</button>`;
-const ORDER = ['hari-ini', 'kalender', 'rahinan', 'dewasa', 'agenda', 'pengaturan'];
+const ORDER = ['hari-ini', 'kalender', 'rahinan', 'dewasa', 'petemon', 'agenda', 'pengaturan'];
 const HANDLERS = ['onclick', 'onchange', 'oninput', 'ontouchstart', 'ontouchmove', 'ontouchend', 'ontouchcancel', 'onkeydown'];
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lastName = null;
@@ -139,6 +142,12 @@ document.documentElement.classList.toggle('ios', isIOS());
 document.documentElement.classList.toggle('standalone', isStandalone());
 if (!location.hash) history.replaceState(null, '', '#/hari-ini');
 render();
+// Sambutan pertama kali (pengguna lama yang sudah punya data tidak diganggu).
+if (!settings().onboarded) {
+  const d = data();
+  if (d.otonan.length || d.piodalan.length || d.personalEvents.length) setSettings({ onboarded: true });
+  else import('./welcome.js').then((m) => m.openWelcome(() => { resetCache(); render('update'); }));
+}
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   // Versi baru aktif → muat ulang sekali agar langsung memakai tampilan terbaru.

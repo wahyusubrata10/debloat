@@ -12,7 +12,7 @@ import { esc, toast, shareFile, confirmDialog, isIOS, isStandalone, hm, fmtDate,
 import { rahinanIcs } from './rahinan.js';
 import { agendaIcs } from './agenda.js';
 
-export const APP_VERSION = '1.4.0';
+export const APP_VERSION = '1.5.0';
 
 export function triSandyaIcs(times) {
   const names = ['Pagi', 'Siang', 'Sore'];
@@ -90,6 +90,7 @@ export function render(root, _params, shell) {
     <ul class="list">
       <li><button class="row" data-act="export"><span class="grow"><span class="title">Ekspor JSON (Backup v3)</span><div class="meta">${d.otonan.length} otonan · ${d.piodalan.length} piodalan · ${d.personalEvents.length} acara</div></span><span class="chev">›</span></button></li>
       <li><label class="row" style="cursor:pointer"><span class="grow"><span class="title">Impor JSON</span><div class="meta">Gabungkan dari backup (termasuk dari aplikasi Android)</div></span><span class="chev">›</span><input type="file" accept="application/json,.json" data-import class="sr-only"></label></li>
+      <li><button class="row" data-act="welcome"><span class="grow"><span class="title">Lihat Sambutan Lagi</span><div class="meta">Zona waktu, otonan Anda & panduan pasang di iPhone</div></span><span class="chev">›</span></button></li>
       <li><button class="row" data-act="reset"><span class="grow"><span class="title" style="color:var(--bad)">Hapus Semua Data</span></span></button></li>
     </ul>
     <p class="small muted" style="margin:6px 4px 0">Semua data tersimpan lokal di perangkat ini (offline). Simpan backup secara berkala — iOS dapat menghapus data situs yang lama tidak dibuka bila aplikasi tidak dipasang di Layar Utama.</p>
@@ -143,6 +144,7 @@ export function render(root, _params, shell) {
       const r = await shareFile(`kalender-bali-backup-${fmtDate(t.civil, { weekday: false, short: true }).replaceAll(' ', '-')}.json`, JSON.stringify(exportBackup(), null, 2), 'application/json');
       if (r !== 'cancelled') toast('Backup JSON v3 berhasil disimpan');
     }
+    if (a === 'welcome') { (await import('../welcome.js')).openWelcome(() => shell.rerender()); return; }
     if (a === 'reset' && await confirmDialog('Hapus semua profil otonan, piodalan, acara dan pengaturan di perangkat ini?', { ok: 'Hapus Semua', danger: true })) { resetAll(); toast('Semua data dihapus'); shell.rerender(); }
   };
 }

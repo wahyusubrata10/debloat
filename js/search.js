@@ -116,6 +116,8 @@ export function runSearch(q) {
       return { act: { href: `#/kalender?v=pawukon&w=${w.i}` }, icon: ['candi', 'sage'], title: `Wuku ${w.name}`, sub: `${w.dewa} · Urip ${w.urip} · ${inNow ? 'minggu ini' : 'mulai ' + fmtDate(start, { short: true })}`, end: inNow ? 'Sekarang' : relDays(start, t) };
     }) });
   }
+  // Halaman: Petemon
+  if (tokens.some((w) => ['petemon', 'jodoh', 'weton', 'urip'].includes(w))) groups.push({ id: 'page', title: 'Halaman', rows: [{ act: { href: '#/petemon' }, icon: ['pawiwahan', 'terra'], title: 'Petemon Dua Weton', sub: 'Bandingkan urip & sisa bagi lima (Sri, Dana, Laba, Tiwas, Pati)' }] });
   // Otonan
   const d = data();
   const oTok = tokens.filter((w) => w !== 'otonan' && w !== 'oton');

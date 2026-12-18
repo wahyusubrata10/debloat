@@ -10,6 +10,7 @@ import { FESTIVAL, festivalOf } from '../festival.js';
 import { skyParts, moonSvg, PANCAWARA_DIR, pancawaraDot } from '../sky.js';
 import { festivalCountdown, countdownCard, openCountdown } from '../countdown.js';
 import { cardKindFor } from '../card.js';
+import { patraRule, patraCorner } from '../patra.js';
 
 let timer = null;
 
@@ -51,7 +52,7 @@ export function heroHtml(info, t, st, reg, forceKind = null) {
   if (f) {
     const style = ` style="--g1:${f.grad[0]};--g2:${f.grad[1]};--g3:${f.grad[2]};--fb:${f.border};--fa:${f.accent}"`;
     return `<section class="hero fest"${style}>
-      <canvas class="fx" data-fest="${kind}" aria-hidden="true"></canvas>
+      <canvas class="fx" data-fest="${kind}" aria-hidden="true"></canvas>${patraCorner('tl', 'on-dark')}
       <div class="fest-copy"><div class="kicker">${icon('sparkle')} Rahajeng ${esc(kind[0] + kind.slice(1).toLowerCase())}</div>
       <div class="banner">${esc(f.title)}</div>
       <div class="banner-note">${esc(f.sub(info.saka.year))} · ${esc(f.note)}</div></div>
@@ -126,6 +127,7 @@ export function render(root, _params, shell) {
     ${section('Otonan Terdekat', group('OTONAN'), 'Belum ada profil Otonan. <a href="#/agenda?tab=otonan">Catat Otonan</a>', '#/agenda?tab=otonan')}
     ${section('Piodalan Terdekat', group('PIODALAN'), 'Belum ada jadwal Piodalan. <a href="#/agenda?tab=piodalan">Tambah</a>', '#/agenda?tab=piodalan')}
     ${section('Acara Terdekat', group('EVENT'), 'Belum ada Acara Pribadi. <a href="#/agenda?tab=acara">Tambah</a>', '#/agenda?tab=acara')}
+    ${patraRule('mt16')}
     <div class="btn-row"><a class="btn block" href="#/dewasa">Cari Dewasa Ayu ›</a></div>
   `;
   root.onclick = (e) => {

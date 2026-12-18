@@ -54,7 +54,7 @@ export function render(root, params, shell) {
       <div class="segmented">${Object.entries(PAKEM).map(([id, p]) => `<button data-pakem="${id}" class="${st.pakem === id ? 'on' : ''}">${esc(p.label)}</button>`).join('')}</div>
       <p class="small muted" style="margin:0">${esc(PAKEM[st.pakem].desc)}</p>
       <div>
-        <div class="small muted" style="font-weight:600;margin-bottom:6px">Pemohon (maks. 2) — Otonan Pemohon & Petemon Urip</div>
+        <div class="flex between" style="margin-bottom:6px"><span class="small muted" style="font-weight:600">Pemohon (maks. 2) — Otonan Pemohon & Petemon Urip</span><a class="small" style="font-weight:700;white-space:nowrap" href="#/petemon${apps.length === 2 ? `?a=${apps[0].uuid}&b=${apps[1].uuid}` : ''}">Petemon ›</a></div>
         ${otonan.length ? `<div class="chips">${otonan.map((o) => `<button class="chip ${apps.some((a) => a.uuid === o.uuid) ? 'on' : ''}" data-app="${o.uuid}">${esc(o.name)}</button>`).join('')}</div>`
           : '<div class="small muted">Belum ada profil. <a href="#/agenda?tab=otonan">Catat Otonan</a> untuk memperhitungkan otonan pemohon.</div>'}
       </div>

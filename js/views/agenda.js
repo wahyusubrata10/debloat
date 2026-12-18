@@ -9,6 +9,8 @@ import { longWeekendPlans } from '../planner.js';
 import { buildIcs } from '../ics.js';
 import { settings, data, upsert, remove, uuid, setChecklist } from '../store.js';
 import { esc, fmtDate, relDays, sheet, toast, confirmDialog, shareFile, HARI_PENDEK, BULAN, hm } from '../ui.js';
+import { avatar, groups, timelineHtml, familyName } from '../family.js';
+import { patraRule } from '../patra.js';
 
 let tab = 'otonan';
 let liburYear = null;
@@ -136,13 +138,14 @@ export function openAgendaItem(type, id, ed) {
       <div class="section-title">Otonan Berikutnya</div>
       <ul class="list">${occ.map((x) => `<li><button class="row" data-day="${x.ed}"><span class="grow"><span class="title">${esc(fmtDate(x.ed))}</span><div class="meta">${x.n != null ? `Otonan ke-${x.n}` : 'Otonan'} · ${esc(dayInfo(x.ed).saka.lunarText)}</div></span><span class="end">${esc(relDays(x.ed, t.bali))}</span></button></li>`).join('')}</ul>
       ${cl ? checklistHtml(cl, target) : ''}
-      <button class="btn block mt12 card-cta" data-act="card">${icon('jepun')} Kartu Ucapan Otonan</button>
+      <div class="btn-row"><button class="btn card-cta" data-act="petemon">${icon('pawiwahan')} Petemon</button><button class="btn card-cta" data-act="card">${icon('jepun')} Kartu Ucapan</button></div>
       <div class="btn-row"><button class="btn danger" data-act="del">Hapus</button><button class="btn" data-act="ics">.ics</button><button class="btn primary" data-act="edit">Ubah</button></div>`, {
       onMount(body, close) {
         bindChecklist(body);
         body.addEventListener('click', async (e) => {
           const day = e.target.closest('[data-day]'); if (day) { (await import('./day.js')).openDay(+day.dataset.day, { from: day }); return; }
           const a = e.target.closest('[data-act]')?.dataset.act;
+          if (a === 'petemon') { close(); const other = d.otonan.find((q) => q.uuid !== o.uuid && familyName(q) === familyName(o)) || d.otonan.find((q) => q.uuid !== o.uuid); location.hash = `#/petemon?a=${o.uuid}${other ? '&b=' + other.uuid : ''}`; return; }
           if (a === 'card') { const x = occ.find((q) => q.ed === target) || occ[0]; (await import('../card.js')).openCard({ kind: 'OTONAN', ed: x.ed, name: o.name, n: x.n }); return; }
           if (a === 'edit') { close(); openOtonanForm(o); }
           if (a === 'ics') { const ev = occ.map((x) => ({ uid: `OTONAN-${o.uuid}-${isoOf(x.ed)}@kalenderbali.pwa`, date: isoOf(x.ed), title: `Otonan ${o.name}`, description: `${x.n != null ? 'Otonan ke-' + x.n + ' · ' : ''}${wetonLabel(dayInfo(x.ed).pawukon)}`, reminders: o.reminderEnabled === false ? [] : csv(o.reminderDaysCsv), hour: 7 })); await shareFile(`otonan-${o.name}.ics`, buildIcs(`Otonan ${o.name}`, ev), 'text/calendar'); }
@@ -224,6 +227,7 @@ export function openOtonanForm(o = null) {
   const iso = `${String(v.birthYear).padStart(4, '0')}-${String(v.birthMonth).padStart(2, '0')}-${String(v.birthDay).padStart(2, '0')}`;
   sheet(o ? 'Ubah Otonan' : 'Catat Otonan', `<form class="form" novalidate>
     ${field('Nama', `<input type="text" name="name" value="${esc(v.name)}" placeholder="mis. Made Wirawan" required autocomplete="off">`)}
+    ${field('Keluarga', `<input type="text" name="family" list="fam-list" value="${esc(v.family || '')}" placeholder="mis. Keluarga Wirawan" autocomplete="off"><datalist id="fam-list">${[...new Set(data().otonan.map((x) => (x.family || '').trim()).filter(Boolean))].map((f) => `<option value="${esc(f)}"></option>`).join('')}</datalist>`, 'Mengelompokkan profil di Ruang Keluarga (opsional).')}
     <div class="segmented" data-mode><button type="button" data-m="GREGORIAN" class="${v.inputMode !== 'WETON' ? 'on' : ''}">Tanggal Lahir</button><button type="button" data-m="WETON" class="${v.inputMode === 'WETON' ? 'on' : ''}">Weton</button></div>
     <div data-g ${v.inputMode === 'WETON' ? 'hidden' : ''}>
       ${field('Tanggal lahir', `<input type="date" name="birth" value="${iso}" min="1900-01-01" max="2150-12-31">`)}
@@ -246,7 +250,7 @@ export function openOtonanForm(o = null) {
       bindReminderChips(body);
       const build = () => {
         const [by, bm, bd] = (f.birth.value || iso).split('-').map(Number);
-        return { ...v, name: f.name.value.trim(), inputMode: mode, birthYear: by, birthMonth: bm, birthDay: bd, bornBeforeSunrise: f.bbs.checked,
+        return { ...v, name: f.name.value.trim(), family: f.family.value.trim(), inputMode: mode, birthYear: by, birthMonth: bm, birthDay: bd, bornBeforeSunrise: f.bbs.checked,
           wukuIndex: +f.wuku.value, saptawaraIndex: +f.sapta.value, notes: f.notes.value, reminderEnabled: f.rem.checked, reminderDaysCsv: readReminders(f), bantenTier: f.tier.value };
       };
       const preview = () => {
@@ -471,18 +475,24 @@ export function render(root, params, shell) {
   if (params.tab) tab = params.tab;
   const t = today();
   const d = data();
-  const titles = { otonan: 'Otonan Keluarga', piodalan: 'Piodalan Pura', acara: 'Acara Pribadi', libur: 'Libur & Cuti' };
+  const titles = { otonan: 'Ruang Keluarga', piodalan: 'Piodalan Pura', acara: 'Acara Pribadi', libur: 'Libur & Cuti' };
   shell.setTitle('Agenda', titles[tab]);
   const seg = `<div class="segmented" style="margin-bottom:6px">${Object.entries({ otonan: 'Otonan', piodalan: 'Piodalan', acara: 'Acara', libur: 'Libur' }).map(([k, l]) => `<button data-tab="${k}" class="${tab === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
   let body = '';
   const addBtn = (label, act) => `<div class="btn-row"><button class="btn primary" data-act="${act}">＋ ${label}</button><button class="btn" data-act="ics-${act}">Ekspor .ics</button></div>`;
   if (tab === 'otonan') {
-    const rows = d.otonan.map((o) => ({ o, nx: nextOtonan(o, t.bali, 1)[0] })).sort((a, b) => a.nx.ed - b.nx.ed);
-    body = addBtn('Catat Otonan', 'otonan') + `<div class="section-title">Profil (${rows.length})</div>` + (rows.length ? `<ul class="list">${rows.map(({ o, nx }) => {
-      const pw = pawukonByIndex(otonanIndex(o));
-      return `<li><button class="row" data-agenda="OTONAN" data-id="${o.uuid}" data-ed="${nx.ed}"><span class="date-badge${nx.ed === t.bali ? ' today' : ''}"><span class="d">${fromEpochDay(nx.ed).d}</span><span class="m">${BULAN[fromEpochDay(nx.ed).m - 1].slice(0, 3)}</span></span>
-        <span class="grow"><span class="title">${esc(o.name)}</span><div class="meta">${esc(`${pw.saptawara.name} ${pw.pancawara.name} ${pw.wuku.name}`)}${nx.n != null ? ` · ke-${nx.n}` : ''}</div></span><span class="end">${esc(relDays(nx.ed, t.bali))}</span></button></li>`;
-    }).join('')}</ul>` : `<div class="card"><div class="empty">${tile('canang', 'gold', 'big')}Belum ada profil Otonan.<br>Catat otonan keluarga untuk pengingat & Dewasa Ayu pemohon.</div></div>`);
+    // Ruang Keluarga: garis waktu satu siklus + kartu anggota per keluarga.
+    const gs = groups(t.bali);
+    body = addBtn('Catat Otonan', 'otonan') + (gs.length ? `${timelineHtml(t.bali)}${gs.map(([name, ms]) => `
+      <div class="section-title">${esc(name)} <span class="muted" style="text-transform:none;letter-spacing:0">${ms.length} orang</span>${ms.length >= 2 ? `<a href="#/petemon?a=${ms[0].o.uuid}&b=${ms[1].o.uuid}">Petemon</a>` : ''}</div>
+      <div class="fam-grid">${ms.map(({ o, nx, days, frac, pw }) => `<button class="fam-card${days <= 7 ? ' soon' : ''}" data-agenda="OTONAN" data-id="${o.uuid}" data-ed="${nx.ed}">
+        ${avatar(o, { size: 52, frac })}
+        <span class="fam-n">${esc(o.name)}</span>
+        <span class="fam-w">${esc(`${pw.saptawara.name} ${pw.pancawara.name} ${pw.wuku.name}`)}</span>
+        <span class="fam-x">${days === 0 ? '<b>Otonan hari ini</b>' : `<b>${esc(relDays(nx.ed, t.bali))}</b>`} · ${nx.n != null ? `ke-${nx.n}` : esc(fmtDate(nx.ed, { short: true, year: false }))}</span>
+      </button>`).join('')}</div>`).join('')}
+      ${patraRule('mt16')}`
+      : `<div class="card"><div class="empty">${tile('canang', 'gold', 'big')}Ruang Keluarga masih kosong.<br>Catat otonan keluarga untuk pengingat, garis waktu otonan, Petemon & Dewasa Ayu pemohon.</div></div>`);
   } else if (tab === 'piodalan') {
     const mode = settings().pengalantaka;
     const rows = d.piodalan.map((p) => ({ p, nx: nextOccurrences(piodalanRule(p), t.bali, 1, mode)[0] })).sort((a, b) => (a.nx ?? 1e9) - (b.nx ?? 1e9));

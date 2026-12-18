@@ -5,6 +5,7 @@ import { dayInfo } from './cal.js';
 import { FESTIVAL } from './festival.js';
 import { esc, fmtDate, relDays, sheet } from './ui.js';
 import { icon } from './icons.js';
+import { patraCorner } from './patra.js';
 
 const GAL_TYPES = ['TUMPEK_WARIGA', 'SUGIHAN_JAWA', 'SUGIHAN_BALI', 'PENYEKEBAN', 'PENYAJAN', 'PENAMPAHAN_GALUNGAN', 'GALUNGAN',
   'UMANIS_GALUNGAN', 'PEMARIDAN_GURU', 'ULIHAN', 'PEMACEKAN_AGUNG', 'PENAMPAHAN_KUNINGAN', 'KUNINGAN'];
@@ -69,7 +70,7 @@ export function countdownCard(cd, today) {
   if (after && !list.includes(after)) list.push(after);
   const big = cd.days === 1 ? 'Besok' : String(cd.days);
   return `<section class="countdown" style="--g1:${f.grad[0]};--g2:${f.grad[1]};--g3:${f.grad[2]};--fa:${f.accent};--fb:${f.border}" data-countdown role="button" tabindex="0" aria-label="${esc(cd.label)}, ${cd.days} hari lagi. Buka rangkaian.">
-    <canvas class="fx" data-fest="${cd.kind}" data-grow="${cd.grow.toFixed(3)}" aria-hidden="true"></canvas>
+    <canvas class="fx" data-fest="${cd.kind}" data-grow="${cd.grow.toFixed(3)}" aria-hidden="true"></canvas>${patraCorner('bl', 'on-dark')}
     <div class="cd-k">${esc(cd.label)}${cd.saka ? ` · Saka ${cd.saka}` : ''}</div>
     <div class="cd-n"><b>${big}</b>${cd.days === 1 ? '' : '<span>hari lagi</span>'}</div>
     <ol class="cd-steps">${list.map((s) => `<li class="${s.ed === cd.target || s.type === 'KUNINGAN' || s.type === 'NYEPI' ? 'main' : ''}${s.ed === today ? ' now' : ''}">
