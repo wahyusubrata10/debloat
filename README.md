@@ -15,6 +15,22 @@ Mesin perhitungannya diterjemahkan langsung dari aplikasi asli, lalu diuji denga
 | **Agenda** | Profil **Otonan** (dari tanggal lahir atau weton, termasuk opsi lahir sebelum matahari terbit). **Piodalan** (dengan direktori 44 pura, aturan Pawukon/Purnama/Tilem/hari lunar). **Acara pribadi** dengan checklist persiapan banten (Nista/Madya/Utama). **Libur** nasional dan cuti bersama, plus saran *long weekend*. |
 | **Pengaturan** | Zona (WITA/WIB/WIT), Endag Surya, Pengalantaka (Otomatis/Paing/Pon), pakem, awal minggu, tema terang/gelap, jadwal Tri Sandya, pengingat rahinan, backup JSON v3 (kompatibel dengan format aplikasi Android), dan hapus data. |
 
+### Tampilan & animasi
+
+- Palet, ikon, dan penanda kalender mengikuti aplikasi Android asli: terakota, krem, dan emas, dengan petak tanggal *squircle*.
+  - Purnama ditandai titik merah, Tilem titik gelap, Hari Suci wajik emas, dan Rahinan wajik bergaris.
+- **Galungan, Kuningan, dan Nyepi** punya tema sendiri:
+  - Kartu *Hari Ini* berganti warna dan beranimasi: penjor bergoyang, tamiang berayun, atau bulan sabit dengan bintang berkelip.
+  - Tanggalnya di kalender mendapat warna khusus dan animasi mini.
+  - Pratinjau ada di **Pengaturan → Tampilan & Tema**.
+- Transisi halus:
+  - Antar-tab memakai View Transitions.
+  - Kalender bisa digeser mengikuti jari.
+  - *Bottom sheet* bisa ditarik untuk ditutup.
+  - Tombol segmen dan indikator tab bergeser.
+  - Daftar diperbarui tanpa berkedip, jadi posisi gulir tetap terjaga.
+- Animasi berhenti otomatis saat tidak terlihat dan dimatikan bila iOS diset *Kurangi Gerakan*.
+
 ## Perbedaan dengan versi Android
 
 iOS membatasi apa yang bisa dilakukan aplikasi web, jadi beberapa fitur diganti:
@@ -57,6 +73,7 @@ js/sun.js        Jam matahari terbit (Endag Surya) per zona
 js/ics.js        Pembuat berkas iCalendar
 js/planner.js    Saran long weekend
 js/store.js      Penyimpanan lokal + backup JSON v3
+js/festival.js   Animasi kanvas Galungan/Kuningan/Nyepi
 js/views/*.js    Tampilan tiap tab
 tests/           Uji unit + pembanding terhadap aplikasi asli
 ```

@@ -1,5 +1,6 @@
 // Daftar Rahinan mendatang dengan filter jenis + ekspor .ics (dengan alarm pengingat).
 import { dayInfo, today, wetonLabel } from '../cal.js';
+import { FESTIVAL, festivalOf } from '../festival.js';
 import { CATEGORY } from '../rahinan.js';
 import { settings } from '../store.js';
 import { esc, fmtDate, relDays, BULAN, HARI_PENDEK, shareFile, toast } from '../ui.js';
@@ -54,6 +55,7 @@ export function render(root, _params, shell) {
       <div class="segmented" style="flex:1">${[1, 3, 6, 12].map((r) => `<button data-r="${r}" class="${range === r ? 'on' : ''}">${r} bln</button>`).join('')}</div>
       <button class="btn small" data-act="ics">Ekspor .ics</button>
     </div>`;
+  const dark = document.documentElement.dataset.theme === 'dark';
   let month = '';
   let open = false;
   for (const { ed, info, rs } of sorted) {
@@ -64,8 +66,9 @@ export function render(root, _params, shell) {
       month = key; open = true;
     }
     const weton = wetonLabel(info.pawukon);
+    const fk = festivalOf(info.rahinan);
     html += `<li><button class="row" data-ed="${ed}">
-      <span class="date-badge${ed === t.civil ? ' today' : ''}"><span class="d">${info.d}</span><span class="m">${HARI_PENDEK[info.dow]}</span></span>
+      <span class="date-badge${ed === t.civil ? ' today' : ''}${fk ? ' f-' + fk : ''}"${fk ? ` style="--fbg:${FESTIVAL[fk].cell[dark ? 'dark' : 'light'][0]};--fb:${FESTIVAL[fk].cell[dark ? 'dark' : 'light'][1]}"` : ''}><span class="d">${info.d}</span><span class="m">${HARI_PENDEK[info.dow]}</span></span>
       <span class="grow">
         ${rs.map((r) => `<div class="title" style="font-size:15px"><i class="dot" style="background:${CATEGORY[r.category].color}"></i> ${esc(r.title)}</div>${r.subtitle && r.subtitle !== weton ? `<div class="meta">${esc(r.subtitle)}</div>` : ''}`).join('')}
         ${info.holidays.filter((h) => h.kind !== 'DISPENSASI' || rs.length).map((h) => `<div class="meta"><span class="badge k-${h.kind}">${esc(h.title)}</span></div>`).join('')}
@@ -79,7 +82,12 @@ export function render(root, _params, shell) {
   root.innerHTML = html;
   root.onclick = async (e) => {
     const f = e.target.closest('[data-f]');
-    if (f) { filter = f.dataset.f || null; shell.rerender(); return; }
+    if (f) {
+      filter = f.dataset.f || null; shell.rerender();
+      const on = document.querySelector('#view .scroll-x .chip.on');
+      on?.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+      return;
+    }
     const r = e.target.closest('[data-r]');
     if (r) { range = +r.dataset.r; shell.rerender(); return; }
     const d = e.target.closest('[data-ed]');

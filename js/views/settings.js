@@ -4,13 +4,14 @@ import { REGIONS, sunriseMinutes } from '../sun.js';
 import { PENGALANTAKA_LABEL } from '../engine.js';
 import { PAKEM } from '../dewasa.js';
 import { CATEGORY } from '../rahinan.js';
-import { today } from '../cal.js';
+import { today, dayInfo } from '../cal.js';
+import { FESTIVAL, mountFestivals } from '../festival.js';
 import { icsEscape } from '../ics.js';
-import { esc, toast, shareFile, confirmDialog, isIOS, isStandalone, hm, fmtDate } from '../ui.js';
+import { esc, toast, shareFile, confirmDialog, isIOS, isStandalone, hm, fmtDate, sheet, relDays } from '../ui.js';
 import { rahinanIcs } from './rahinan.js';
 import { agendaIcs } from './agenda.js';
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.1.0';
 
 export function triSandyaIcs(times) {
   const names = ['Pagi', 'Siang', 'Sore'];
@@ -61,6 +62,9 @@ export function render(root, _params, shell) {
 
     <div class="section-title">Tampilan & Tema</div>
     <div class="card pad"><div class="segmented">${Object.entries({ system: 'Ikuti Sistem', light: 'Terang', dark: 'Gelap' }).map(([k, v]) => `<button data-th="${k}" class="${st.theme === k ? 'on' : ''}">${v}</button>`).join('')}</div></div>
+    <ul class="list mt8">
+      ${Object.keys(FESTIVAL).filter((k) => k !== 'NYEPI').concat('NYEPI').map((k) => `<li><button class="row" data-fest-preview="${k}"><span class="grow"><span class="title">Pratinjau Tema ${esc(k[0] + k.slice(1).toLowerCase())}</span><div class="meta">${esc(nextFestival(k, t.bali))}</div></span><span class="chev">›</span></button></li>`).join('')}
+    </ul>
 
     <div class="section-title">Pengingat & Tri Sandya</div>
     <div class="callout small">Di iPhone, PWA tidak dapat menjadwalkan notifikasi sendiri. Pengingat dikirim lewat aplikasi <b>Kalender iPhone</b>: ekspor .ics di bawah, lalu ketuk <b>Tambahkan Semua</b>. Alarm akan berbunyi walau aplikasi ini tertutup.</div>
@@ -122,6 +126,8 @@ export function render(root, _params, shell) {
     save({ [k]: v });
   };
   root.onclick = async (e) => {
+    const fp = e.target.closest('[data-fest-preview]');
+    if (fp) { previewFestival(fp.dataset.festPreview, t, st); return; }
     const th = e.target.closest("[data-th]");
     if (th) { save({ theme: th.dataset.th }); return; }
     const rd = e.target.closest('[data-rd]');
@@ -143,4 +149,34 @@ export function render(root, _params, shell) {
 function dateParts(ed) {
   const dt = new Date(ed * 86400000);
   return [dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate()];
+}
+
+// Tanggal hari raya berikutnya (untuk keterangan pratinjau).
+function findFestival(kind, fromEd) {
+  for (let ed = fromEd; ed < fromEd + 420; ed++) if (dayInfo(ed).rahinan.some((r) => r.type === kind)) return ed;
+  return null;
+}
+function nextFestival(kind, fromEd) {
+  const ed = findFestival(kind, fromEd);
+  return ed == null ? 'Animasi otomatis tampil saat hari raya' : `Berikutnya ${fmtDate(ed)} · ${relDays(ed, fromEd)}`;
+}
+// Pratinjau kartu hero & sel kalender bertema hari raya.
+async function previewFestival(kind, t, st) {
+  const { heroHtml } = await import('./today.js');
+  const ed = findFestival(kind, t.bali) ?? t.bali;
+  const info = dayInfo(ed);
+  const dark = document.documentElement.dataset.theme === 'dark';
+  const c = FESTIVAL[kind].cell[dark ? 'dark' : 'light'];
+  const fake = { ...t, bali: ed, civil: ed, beforeSunrise: false };
+  sheet(`Tema ${kind[0] + kind.slice(1).toLowerCase()}`, `
+    ${heroHtml(info, fake, { ...st, endagSurya: false }, null, kind)}
+    <div class="section-title">Sel Kalender</div>
+    <div class="card pad flex" style="gap:10px;justify-content:center">
+      <div class="cal" style="box-shadow:none;padding:0;background:none"><div class="cal-grid" style="grid-template-columns:repeat(2,58px);gap:10px">
+        <div class="cell fest" style="--fbg:${c[0]};--fb:${c[1]}"><canvas class="fx" data-fest="${kind}" data-mini></canvas><span class="n">${info.d}</span><span class="w">${esc(info.pawukon.pancawara.name)}</span><span class="mk"><i class="suci"></i></span></div>
+        <div class="cell fest today" style="--fbg:${c[0]};--fb:${c[1]}"><canvas class="fx" data-fest="${kind}" data-mini data-sel></canvas><span class="n">${info.d}</span><span class="w">${esc(info.pawukon.pancawara.name)}</span><span class="mk"><i class="suci"></i></span></div>
+      </div></div>
+      <div class="small muted" style="flex:1">Kiri: tampilan di kalender. Kanan: saat hari raya jatuh pada hari ini.</div>
+    </div>
+    <p class="small muted center mt12">${esc(nextFestival(kind, t.bali))}</p>`, { onMount: (b) => mountFestivals(b) });
 }

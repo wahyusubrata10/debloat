@@ -1,12 +1,12 @@
 // Service worker: precache seluruh aplikasi agar berjalan offline penuh.
-const VERSION = 'kb-v1.0.0';
+const VERSION = 'kb-v1.1.0';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest', './css/app.css',
   './js/app.js', './js/store.js', './js/cal.js', './js/ui.js', './js/engine.js', './js/rahinan.js', './js/dewasa.js',
-  './js/holidays.js', './js/pura.js', './js/banten.js', './js/sun.js', './js/ics.js', './js/planner.js',
+  './js/holidays.js', './js/pura.js', './js/banten.js', './js/sun.js', './js/ics.js', './js/planner.js', './js/festival.js',
   './js/views/today.js', './js/views/calendar.js', './js/views/rahinan.js', './js/views/dewasa.js', './js/views/agenda.js',
   './js/views/settings.js', './js/views/day.js',
-  './icons/icon.svg', './icons/padma.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/icon-maskable-512.png', './icons/favicon-32.png',
+  './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png', './icons/icon-maskable-512.png', './icons/favicon-32.png',
 ];
 
 self.addEventListener('install', (e) => {
