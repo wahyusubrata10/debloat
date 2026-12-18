@@ -45,7 +45,7 @@ export const shell = {
 };
 
 const ORDER = ['hari-ini', 'kalender', 'rahinan', 'dewasa', 'agenda', 'pengaturan'];
-const HANDLERS = ['onclick', 'onchange', 'oninput', 'ontouchstart', 'ontouchmove', 'ontouchend', 'ontouchcancel'];
+const HANDLERS = ['onclick', 'onchange', 'oninput', 'ontouchstart', 'ontouchmove', 'ontouchend', 'ontouchcancel', 'onkeydown'];
 const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lastName = null;
 

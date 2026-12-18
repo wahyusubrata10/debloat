@@ -494,3 +494,96 @@ main { max-width: 760px; margin: 0 auto; padding: 8px 16px calc(var(--tabbar-h) 
 .hero .moon-dot.tilem { background: #111318; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .7); }
 .chip .moon-dot, .pill .moon-dot { margin-right: 0; }
 .hero .pill { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ---------- Langit Bali (hero hari biasa) ---------- */
+.hero.sky {
+  background: linear-gradient(180deg, var(--s1) 0%, var(--s2) 56%, var(--s3) 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .14) inset, 0 16px 36px color-mix(in srgb, var(--s2) 38%, transparent);
+  color: #fff; padding-right: 18px;
+}
+:root[data-theme="dark"] .hero.sky { box-shadow: 0 0 0 1px rgba(255, 255, 255, .1) inset; }
+.hero.sky::before { background: radial-gradient(120% 70% at 50% 108%, rgba(255, 236, 200, .22), transparent 62%); }
+.hero.sky .kicker { color: rgba(255, 255, 255, .9); }
+.hero.sky .greg, .hero.sky .weton, .hero.sky .saka { text-shadow: 0 1px 12px rgba(0, 20, 55, .28); }
+.hero.sky .greg, .hero.sky .kicker { padding-right: 62px; }
+.hero.sky .pill { background: rgba(255, 255, 255, .17); border-color: rgba(255, 255, 255, .22); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.hero .moon-ph { position: absolute; top: 12px; right: 12px; z-index: 1; filter: drop-shadow(0 0 10px rgba(255, 240, 200, .25)); }
+.sky-decor { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.sky-decor .star { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: #fff; box-shadow: 0 0 5px rgba(255, 255, 255, .9); animation: twinkle 4.2s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: .12; transform: scale(.6); } }
+.sky-decor .cloud { position: absolute; left: -45%; width: 46%; height: 46px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .34), rgba(255, 255, 255, 0)); animation: drift 80s linear infinite; }
+.sky-decor .cloud.c1 { top: 12%; }
+.sky-decor .cloud.c2 { top: 44%; width: 34%; height: 34px; animation-duration: 110s; animation-delay: -55s; opacity: .8; }
+@keyframes drift { to { transform: translateX(340%); } }
+.sun-arc { position: relative; max-width: 440px; margin: 12px auto 0; }
+.sun-arc svg { display: block; width: 100%; height: auto; overflow: visible; }
+.sun-arc .track { fill: none; stroke: rgba(255, 255, 255, .5); stroke-width: 1.6; stroke-dasharray: 2 5; stroke-linecap: round; }
+.sun-arc .done { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 0; animation: arc-draw 1.4s var(--ease) both; }
+@keyframes arc-draw { from { stroke-dashoffset: 600; } }
+.sun-arc .tk { fill: rgba(255, 255, 255, .45); }
+.sun-arc .tk.past { fill: #fff; }
+.sun-arc .halo { fill: rgba(255, 214, 110, .38); transform-box: fill-box; transform-origin: center; animation: sun-pulse 4s ease-in-out infinite; }
+.sun-arc .sun { fill: #FFD36E; stroke: #fff; stroke-width: 2; }
+@keyframes sun-pulse { 50% { transform: scale(1.35); opacity: .55; } }
+.arc-labels { position: relative; height: 16px; margin-top: 2px; font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, .92); text-shadow: 0 1px 6px rgba(0, 20, 55, .35); }
+.arc-labels span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.arc-labels span:first-child { transform: translateX(-18%); }
+.arc-labels span:last-child { transform: translateX(-82%); }
+.hero.ph-wengi .sun-arc .track { stroke: rgba(255, 255, 255, .28); }
+.sky-foot { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.sky-foot .note { flex: 1; margin: 0 !important; padding: 0 !important; font-size: 12.5px; opacity: .92; text-shadow: 0 1px 6px rgba(0, 20, 55, .3); }
+.hero.sky .sky-foot button.more { position: static; flex: none; background: rgba(255, 255, 255, .92); color: #1d2b4a; }
+.pw-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; flex: none; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, .8); }
+
+/* ---------- Hitung mundur hari raya ---------- */
+.countdown {
+  position: relative; isolation: isolate; overflow: hidden; margin-top: 14px; padding: 16px 18px 14px; border-radius: 24px; color: #FAF7F2; cursor: pointer;
+  background: linear-gradient(150deg, var(--g1) 0%, var(--g2) 55%, var(--g3) 100%);
+  box-shadow: 0 0 0 1.5px var(--fb) inset, 0 14px 30px color-mix(in srgb, var(--g3) 40%, transparent);
+  transition: transform .25s var(--spring);
+}
+.countdown:active { transform: scale(.98); }
+.countdown canvas.fx { position: absolute; top: 0; right: 0; bottom: 0; width: 46%; height: 100%; z-index: -1; pointer-events: none; }
+.countdown .cd-k { font-size: 11.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--fa); }
+.countdown .cd-n { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 8px; }
+.countdown .cd-n b { font-size: 46px; font-weight: 800; letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.countdown .cd-n span { font-size: 15px; font-weight: 700; opacity: .82; }
+.cd-steps { list-style: none; margin: 0; padding: 0; max-width: 66%; }
+.cd-steps li { position: relative; display: flex; gap: 10px; padding-bottom: 8px; font-size: 13.5px; }
+.cd-steps li::before { content: ""; position: absolute; left: 5px; top: 13px; bottom: -1px; width: 2px; background: rgba(255, 255, 255, .2); }
+.cd-steps li:last-child::before { display: none; }
+.cd-steps .dot { width: 12px; height: 12px; margin-top: 3px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .5); flex: none; background: var(--g3); }
+.cd-steps li:first-child .dot { background: var(--fa); border-color: var(--fa); box-shadow: 0 0 0 4px color-mix(in srgb, var(--fa) 28%, transparent); animation: cd-pulse 2.4s ease-in-out infinite; }
+.cd-steps li.main .dot { background: #FF9B52; border-color: #FF9B52; }
+.cd-steps b { font-weight: 700; display: block; line-height: 1.25; }
+.cd-steps small { display: block; font-size: 12px; opacity: .72; }
+@keyframes cd-pulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--fa) 10%, transparent); } }
+.countdown .cd-more { display: inline-block; margin-top: 4px; font-size: 12.5px; font-weight: 700; color: var(--fa); }
+
+/* Lini masa rangkaian (lembar) */
+.timeline .row { position: relative; }
+.timeline .tl-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--outline-variant, var(--line)); background: var(--surface); flex: none; }
+.timeline .tl-row.past .row { opacity: .55; }
+.timeline .tl-row.past .tl-dot { background: var(--muted); border-color: var(--muted); }
+.timeline .tl-row.now .tl-dot { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 0 4px var(--pastel-terracotta); }
+.timeline .tl-row.main .title { font-weight: 800; color: var(--primary); }
+.timeline .tl-row.info .tl-dot { border-style: dashed; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-decor .star, .sky-decor .cloud, .sun-arc .halo, .sun-arc .done, .cd-steps li:first-child .dot { animation: none !important; }
+}
+
+/* ---------- Garis warna Pancawara (Nawa Sanga) di kalender ---------- */
+.cell .w.pw::after { content: ""; display: block; width: 14px; height: 2.5px; border-radius: 2px; margin: 2px auto 0; background: var(--pw); box-shadow: 0 0 0 .6px rgba(0, 0, 0, .22); }
+:root[data-theme="dark"] .cell .w.pw::after { box-shadow: 0 0 0 .8px rgba(255, 255, 255, .4); }
+.cell.today .w.pw::after { box-shadow: 0 0 0 .8px rgba(255, 255, 255, .7); }
+.legend .pw-leg { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.legend .pw-leg i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-left: 6px; box-shadow: 0 0 0 .6px rgba(0, 0, 0, .25); }
+:root[data-theme="dark"] .legend .pw-leg i { box-shadow: 0 0 0 .8px rgba(255, 255, 255, .4); }
+
+/* ---------- Navigasi antar-hari di lembar detail ---------- */
+.day-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: -2px 0 12px; }
+.day-nav .dn-btn { border: 0; background: var(--surface-2); color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; transition: transform .2s var(--spring), background-color .2s; }
+.day-nav .dn-btn:active { transform: scale(.94); background: var(--surface-3); }
+.day-nav .dn-hint { font-size: 11px; color: var(--muted); text-align: center; flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.day-page { will-change: transform; touch-action: pan-y; }

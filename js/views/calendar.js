@@ -1,4 +1,5 @@
 // Kalender bulanan (tampilan Standar & Klasik Bali) + daftar rahinan/libur bulan ini.
+import { PANCAWARA_DIR } from '../sky.js';
 import { dayInfo, today } from '../cal.js';
 import { toEpochDay, daysInMonth, dayOfWeek } from '../engine.js';
 import { settings, setSettings, data } from '../store.js';
@@ -59,8 +60,8 @@ export function render(root, params, shell) {
       + (fest ? `<canvas class="fx" data-fest="${fest}" data-mini${isToday ? ' data-sel' : ''} aria-hidden="true"></canvas>` : '')
       + `<span class="n">${info.d}</span>`
       + (klasik
-        ? `<span class="w">${esc(p.pancawara.name)}</span><span class="w">${esc(p.wuku.name.slice(0, 6))}</span><span class="lun ${ll.phase === 'Penanggal' ? 'pen' : 'pang'}">${info.saka.lunar.map((l) => l.n).join('/')}</span>`
-        : `<span class="w">${esc(p.pancawara.name)}</span>`)
+        ? `<span class="w pw" style="--pw:${PANCAWARA_DIR[p.pancawara.i].bar}">${esc(p.pancawara.name)}</span><span class="w">${esc(p.wuku.name.slice(0, 6))}</span><span class="lun ${ll.phase === 'Penanggal' ? 'pen' : 'pang'}">${info.saka.lunar.map((l) => l.n).join('/')}</span>`
+        : `<span class="w pw" style="--pw:${PANCAWARA_DIR[p.pancawara.i].bar}">${esc(p.pancawara.name)}</span>`)
       + `<span class="mk">${mk}</span></button>`;
   }
   const head = Array.from({ length: 7 }, (_, i) => (i + ws) % 7).map((d) => `<div class="${d === 0 ? 'sun' : ''}">${HARI_PENDEK[d]}</div>`).join('');
@@ -99,6 +100,7 @@ export function render(root, params, shell) {
       <span><span class="mk"><i class="personal"></i></span> Acara pribadi</span>
       <span><b style="color:var(--holiday)">12</b> Libur / Minggu</span>
       <span><i class="sw" style="background:${FESTIVAL.GALUNGAN.cell[dark ? 'dark' : 'light'][0]};box-shadow:0 0 0 1.5px ${FESTIVAL.GALUNGAN.cell[dark ? 'dark' : 'light'][1]} inset"></i> Galungan · Kuningan · Nyepi</span>
+      <span class="pw-leg">Pancawara:${PANCAWARA_DIR.map((x) => ` <i style="background:${x.bar}"></i>${x.name}`).join('')}</span>
       ${klasik ? '<span><b style="color:var(--holiday)">9</b> Penanggal · <b>9</b> Pangelong</span>' : ''}
     </div>
     <div class="section-title">Rahinan & Libur ${BULAN[m - 1]}</div>

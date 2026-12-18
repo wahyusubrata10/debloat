@@ -5,7 +5,8 @@ import { CATEGORY } from '../rahinan.js';
 import { KEPERLUAN, RATING, evaluate, DAUH_AYU } from '../dewasa.js';
 import { sunriseMinutes, hhmm } from '../sun.js';
 import { settings, data } from '../store.js';
-import { esc, fmtDate, sheet, shareFile } from '../ui.js';
+import { esc, fmtDate, sheet, shareFile, HARI_PENDEK, BULAN } from '../ui.js';
+import { PANCAWARA_DIR } from '../sky.js';
 import { buildIcs } from '../ics.js';
 import { PENGALANTAKA_LABEL } from '../engine.js';
 import { openDewasaDetail } from './dewasa.js';
@@ -25,7 +26,8 @@ export function balineseLine(info) {
   return `${s.lunarText} · Sasih ${s.sasihLabel} · Saka ${s.year}`;
 }
 
-export function openDay(ed) {
+// Isi lembar untuk satu hari (dipakai ulang saat menggeser ke hari lain).
+function dayContent(ed) {
   const info = dayInfo(ed);
   const p = info.pawukon, s = info.saka;
   const st = settings();
@@ -65,7 +67,7 @@ export function openDay(ed) {
     <div class="card pad"><div class="kv">
       ${kv('Wuku', `${p.wuku.name} (${p.wuku.i + 1}/30)`, `${p.wuku.dewa} · urip ${p.wuku.urip}`)}
       ${kv('Saptawara', `${p.saptawara.name} (${p.saptawara.indo})`, `urip ${p.saptawara.urip}`)}
-      ${kv('Pancawara', p.pancawara.name, `urip ${p.pancawara.urip}`)}
+      ${kv('Pancawara', p.pancawara.name, `urip ${p.pancawara.urip} · ${PANCAWARA_DIR[p.pancawara.i].arah} · ${PANCAWARA_DIR[p.pancawara.i].dewa} · ${PANCAWARA_DIR[p.pancawara.i].warna}`)}
       ${kv('Urip / Neptu', String(p.urip), p.pararasan ? `Pararasan ${p.pararasan}` : '')}
       ${kv('Ekawara', p.ekawara)}
       ${kv('Dwiwara', p.dwiwara)}
@@ -101,9 +103,91 @@ export function openDay(ed) {
       <button class="btn" data-act="ics">Simpan ke Kalender</button>
       <button class="btn primary" data-act="add">Tambah Acara</button>
     </div>`;
-  sheet(fmtDate(ed, { short: true }), html, {
+  return html;
+}
+
+const navLabel = (ed) => { const i = dayInfo(ed); return `${HARI_PENDEK[i.dow]} ${i.d} ${BULAN[i.m - 1].slice(0, 3)}`; };
+const navHtml = (ed) => `<div class="day-nav no-print">
+    <button class="dn-btn" data-nav="-1" aria-label="Hari sebelumnya, ${esc(navLabel(ed - 1))}">‹ ${esc(navLabel(ed - 1))}</button>
+    <span class="dn-hint" aria-hidden="true">geser untuk pindah hari</span>
+    <button class="dn-btn" data-nav="1" aria-label="Hari berikutnya, ${esc(navLabel(ed + 1))}">${esc(navLabel(ed + 1))} ›</button></div>`;
+
+export function openDay(ed0) {
+  let ed = ed0;
+  const title = (e) => fmtDate(e, { short: true });
+  sheet(title(ed), `<div class="day-navwrap">${navHtml(ed)}</div><div class="day-page">${dayContent(ed)}</div>`, {
     onMount(body, close) {
+      const sh = body.closest('.sheet');
+      const h2 = sh.querySelector('.sheet-head h2');
+      const page = body.querySelector('.day-page');
+      const navWrap = body.querySelector('.day-navwrap');
+      const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let busy = false;
+      // Pindah hari: halaman lama meluncur keluar, halaman baru masuk dari sisi berlawanan (pegas).
+      const go = (dir) => {
+        if (busy) return;
+        busy = true;
+        const w = Math.max(body.clientWidth, 280) * 0.4;
+        const swap = () => {
+          ed += dir;
+          page.innerHTML = dayContent(ed);
+          navWrap.innerHTML = navHtml(ed);
+          h2.textContent = title(ed);
+          sh.setAttribute('aria-label', title(ed));
+          body.scrollTop = 0;
+        };
+        if (reduce()) { swap(); busy = false; return; }
+        page.style.transition = 'transform .16s ease-in, opacity .16s ease-in';
+        page.style.transform = `translateX(${-dir * w}px)`;
+        page.style.opacity = '0';
+        setTimeout(() => {
+          swap();
+          page.style.transition = 'none';
+          page.style.transform = `translateX(${dir * w}px)`;
+          void page.offsetWidth;
+          page.style.transition = 'transform .42s var(--spring), opacity .28s ease-out';
+          page.style.transform = '';
+          page.style.opacity = '';
+          setTimeout(() => { busy = false; }, 200);
+        }, 160);
+      };
+      // Geser horizontal: kunci sumbu agar tidak bentrok dengan gulir/tarik-tutup lembar.
+      let sx = null, sy = 0, lock = null, dx = 0, t0 = 0;
+      body.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 1 || busy) { sx = null; return; }
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY; lock = null; dx = 0; t0 = performance.now();
+      }, { passive: true });
+      body.addEventListener('touchmove', (e) => {
+        if (sx == null) return;
+        const ddx = e.touches[0].clientX - sx, ddy = e.touches[0].clientY - sy;
+        if (!lock) {
+          if (Math.abs(ddx) > 10 && Math.abs(ddx) > Math.abs(ddy) * 1.2) lock = 'x';
+          else if (Math.abs(ddy) > 10) lock = 'y';
+        }
+        if (lock !== 'x') return;
+        dx = ddx;
+        page.style.transition = 'none';
+        page.style.transform = `translateX(${dx}px)`;
+        page.style.opacity = String(1 - Math.min(Math.abs(dx) / 500, 0.45));
+        e.stopPropagation();
+        if (e.cancelable) e.preventDefault();
+      }, { passive: false });
+      const end = () => {
+        if (lock === 'x') {
+          const v = Math.abs(dx) / Math.max(performance.now() - t0, 1);
+          if (Math.abs(dx) > 70 || (Math.abs(dx) > 25 && v > 0.5)) go(dx < 0 ? 1 : -1);
+          else { page.style.transition = 'transform .38s var(--spring), opacity .2s'; page.style.transform = ''; page.style.opacity = ''; }
+        }
+        sx = null; lock = null;
+      };
+      body.addEventListener('touchend', end);
+      body.addEventListener('touchcancel', end);
+
       body.addEventListener('click', async (e) => {
+        const nav = e.target.closest('[data-nav]');
+        if (nav) { go(+nav.dataset.nav); return; }
+        const info = dayInfo(ed);
+        const p = info.pawukon;
         const kep = e.target.closest('[data-kep]')?.dataset.kep;
         if (kep) { openDewasaDetail(ed, kep); return; }
         const act = e.target.closest('[data-act]')?.dataset.act;

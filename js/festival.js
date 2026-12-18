@@ -175,20 +175,25 @@ const waves = (t) => {
     d: Math.sin(f6 + 0.8) * 0.22 + Math.sin(r0 + 0.3) * 0.78,
   };
 };
-function heroGalungan(ctx, w, h, t) {
+// grow (0..1): penjor "tumbuh" selama hitung mundur Galungan (1 = penuh, seperti aslinya).
+function heroGalungan(ctx, w, h, t, grow = 1) {
   const f5 = t * 2, cos = Math.cos(f5 * TAU) * 0.5 + 0.5;
   const pole = '#F39C74', janur = '#FFD86B', samp = '#E36E3A';
-  glow(ctx, w - 36, h * 0.56, h * 0.8, rgba('#D65E22', cos * 0.12 + 0.28));
+  const hs = 0.24 + 0.76 * grow, cs = 0.3 + 0.7 * grow;
+  glow(ctx, w - 36, h * 0.56, h * 0.8, rgba('#D65E22', (cos * 0.12 + 0.28) * (0.5 + 0.5 * grow)));
   const s = waves(t);
-  penjor(ctx, { x: w - 32, y: h - 14 }, Math.max(h * 0.72, 46), 42, 2.2, { x: 3.6 * s.c, y: 1.1 * s.c }, 4.4 * s.d,
-    rgba(pole, 0.56), rgba(janur, 0.66), rgba(samp, 0.56), 1.25);
-  penjor(ctx, { x: w - 12, y: h - 12 }, Math.max(h * 0.82, 52), 48, 2.8, { x: 4.2 * s.a, y: 1.3 * s.a }, 5.2 * s.b,
+  if (grow > 0.45) {
+    const a = clamp((grow - 0.45) / 0.3, 0, 1);
+    penjor(ctx, { x: w - 32, y: h - 14 }, Math.max(h * 0.72, 46) * hs, 42 * cs, 2.2, { x: 3.6 * s.c, y: 1.1 * s.c }, 4.4 * s.d,
+      rgba(pole, 0.56 * a), rgba(janur, 0.66 * a), rgba(samp, 0.56 * a), 1.25);
+  }
+  penjor(ctx, { x: w - 12, y: h - 12 }, Math.max(h * 0.82, 52) * hs, 48 * cs, 2.8, { x: 4.2 * s.a * grow, y: 1.3 * s.a * grow }, 5.2 * s.b,
     pole, janur, samp, 1.5);
   for (const [ph, off] of [[0, 92], [0.26, 66], [0.52, 42], [0.78, 22]]) {
     const r = (f5 + ph) % 1;
     ctx.beginPath();
     ctx.arc(3 * Math.sin((ph + r) * TAU) + (w - off), (0.7 - 0.45 * r) * h, 1.65, 0, TAU);
-    fill(ctx, rgba(janur, clamp(Math.sin(r * Math.PI), 0, 1) * 0.68));
+    fill(ctx, rgba(janur, clamp(Math.sin(r * Math.PI), 0, 1) * 0.68 * grow));
   }
 }
 function heroKuningan(ctx, w, h, t) {
@@ -290,7 +295,7 @@ function draw(sc, now) {
   ctx.clearRect(0, 0, w, h);
   const t = reduce() ? 0.12 : ((now - sc.t0) % 12000) / 12000;
   if (sc.mini) CELL[sc.kind](ctx, w, h, t, isDark(), sc.sel);
-  else HERO[sc.kind](ctx, w, h, t);
+  else HERO[sc.kind](ctx, w, h, t, sc.grow);
 }
 function loop(now) {
   raf = 0;
@@ -311,9 +316,10 @@ export function mountFestivals(root) {
   for (const cv of root.querySelectorAll('canvas[data-fest]')) {
     const kind = cv.dataset.fest;
     const sel = cv.hasAttribute('data-sel');
-    if (cv._fest && cv._fest.kind === kind && cv._fest.sel === sel) continue;
+    const grow = cv.dataset.grow != null ? Math.min(1, Math.max(0, +cv.dataset.grow)) : 1;
+    if (cv._fest && cv._fest.kind === kind && cv._fest.sel === sel) { cv._fest.grow = grow; continue; }
     if (cv._fest) scenes.delete(cv._fest);
-    const sc = { cv, kind, mini: cv.hasAttribute('data-mini'), sel, t0: performance.now() - (cv.hasAttribute('data-mini') ? 0 : 1500), visible: !io };
+    const sc = { cv, kind, grow, mini: cv.hasAttribute('data-mini'), sel, t0: performance.now() - (cv.hasAttribute('data-mini') ? 0 : 1500), visible: !io };
     cv._fest = sc; scenes.add(sc);
     if (io) io.observe(cv); else sc.visible = true;
     requestAnimationFrame((n) => draw(sc, n));
