@@ -3,13 +3,13 @@
 import { pawukonByIndex, SASIH } from './engine.js';
 
 export const KEPERLUAN = [
-  { id: 'PAWIWAHAN', label: 'Pawiwahan', desc: 'Upacara pernikahan / wiwaha menurut Wariga dan Sasih', icon: '💍' },
-  { id: 'DEWA_YADNYA', label: 'Dewa Yadnya', desc: 'Persembahyangan suci, piodalan, dan pembangunan pura/merajan', icon: '🛕' },
-  { id: 'MANUSA_YADNYA', label: 'Manusa Yadnya', desc: 'Metatah / potong gigi, pebayuhan, dan upacara manusia lainnya', icon: '🙏' },
-  { id: 'MEMBANGUN', label: 'Membangun Rumah', desc: 'Memulai fondasi, bangun rumah, dapur, atau lumbung', icon: '🏠' },
-  { id: 'USAHA_DAGANG', label: 'Usaha & Dagang', desc: 'Membuka usaha, mulai berdagang, dan transaksi rezeki', icon: '💰' },
-  { id: 'PERTANIAN_TERNAK', label: 'Pertanian & Ternak', desc: 'Menanam, mengolah lahan, serta memelihara ternak', icon: '🌾' },
-  { id: 'PITRA_YADNYA', label: 'Pitra Yadnya', desc: 'Upacara atiwa-tiwa, penguburan, ngaben, dan nyekah', icon: '🕯️' },
+  { id: 'PAWIWAHAN', label: 'Pawiwahan', desc: 'Upacara pernikahan / wiwaha menurut Wariga dan Sasih', icon: 'pawiwahan', tone: 'terra' },
+  { id: 'DEWA_YADNYA', label: 'Dewa Yadnya', desc: 'Persembahyangan suci, piodalan, dan pembangunan pura/merajan', icon: 'meru', tone: 'gold' },
+  { id: 'MANUSA_YADNYA', label: 'Manusa Yadnya', desc: 'Metatah / potong gigi, pebayuhan, dan upacara manusia lainnya', icon: 'jepun', tone: 'sage' },
+  { id: 'MEMBANGUN', label: 'Membangun Rumah', desc: 'Memulai fondasi, bangun rumah, dapur, atau lumbung', icon: 'bale', tone: 'terra' },
+  { id: 'USAHA_DAGANG', label: 'Usaha & Dagang', desc: 'Membuka usaha, mulai berdagang, dan transaksi rezeki', icon: 'kepeng', tone: 'gold' },
+  { id: 'PERTANIAN_TERNAK', label: 'Pertanian & Ternak', desc: 'Menanam, mengolah lahan, serta memelihara ternak', icon: 'padi', tone: 'sage' },
+  { id: 'PITRA_YADNYA', label: 'Pitra Yadnya', desc: 'Upacara atiwa-tiwa, penguburan, ngaben, dan nyekah', icon: 'dupa', tone: 'terra' },
 ];
 export const PAKEM = {
   STANDAR: { label: 'Pakem Standar', desc: 'Mengikuti hirarki Alahing Dewasa; Pangelong dapat ditahan Sasih & Wuku ayu pada tingkat Madya, dan 7 hari jelang Galungan (Menjelang Uncal Balung) menjadi catatan peringatan.' },

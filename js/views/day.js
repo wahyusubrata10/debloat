@@ -1,4 +1,5 @@
 // Lembar detail satu hari: Wariga lengkap, rahinan, libur, Dewasa Ayu, Dauh Ayu.
+import { icon, tile, moonDot } from '../icons.js';
 import { dayInfo, region, wetonLabel } from '../cal.js';
 import { CATEGORY } from '../rahinan.js';
 import { KEPERLUAN, RATING, evaluate, DAUH_AYU } from '../dewasa.js';
@@ -35,16 +36,16 @@ export function openDay(ed) {
   const kv = (k, v, sm = '') => `<div class="k">${esc(k)}</div><div class="v">${esc(v)}${sm ? `<small>${esc(sm)}</small>` : ''}</div>`;
   const dewasaRows = KEPERLUAN.map((k) => {
     const ev = evaluate(info, k.id, apps.map((a) => a.otonIndex), st.pakem);
-    return `<li><button class="row" data-kep="${k.id}"><span style="font-size:20px">${k.icon}</span><span class="grow"><span class="title">${esc(k.label)}</span></span><span class="badge r-${ev.rating}">${RATING[ev.rating].label}</span><span class="chev">›</span></button></li>`;
+    return `<li><button class="row" data-kep="${k.id}">${tile(k.icon, k.tone, 'sm')}<span class="grow"><span class="title">${esc(k.label)}</span></span><span class="badge r-${ev.rating}">${RATING[ev.rating].label}</span><span class="chev">›</span></button></li>`;
   }).join('');
-  const lunarFlags = [s.purnama && '🌕 Purnama', s.tilem && '🌑 Tilem', s.ngunaratri && 'Ngunaratri', s.mala && 'Mala/Nampih Sasih'].filter(Boolean);
+  const lunarFlags = [s.purnama && ['Purnama', 'purnama'], s.tilem && ['Tilem', 'tilem'], s.ngunaratri && ['Ngunaratri'], s.mala && ['Mala/Nampih Sasih']].filter(Boolean);
   const ev = data().personalEvents.filter((e) => e.dateIso === info.iso || (e.isRecurringYearly && e.dateIso.slice(5) === info.iso.slice(5) && e.dateIso <= info.iso));
   const html = `
     <div class="card pad">
       <div class="small muted">${esc(fmtDate(ed))}</div>
       <div style="font-family:var(--font-display);font-size:25px;font-weight:700;margin:4px 0 2px">${esc(wetonLabel(p))}</div>
       <div class="small">${esc(balineseLine(info))}</div>
-      ${lunarFlags.length ? `<div class="chips mt8">${lunarFlags.map((f) => `<span class="chip tag">${esc(f)}</span>`).join('')}</div>` : ''}
+      ${lunarFlags.length ? `<div class="chips mt8">${lunarFlags.map(([f, m]) => `<span class="chip tag">${m ? moonDot(m) : ''}${esc(f)}</span>`).join('')}</div>` : ''}
     </div>
     ${info.rahinan.length || info.holidays.length ? `<div class="section-title">Rahinan & Libur</div>
       <div class="card pad stack">

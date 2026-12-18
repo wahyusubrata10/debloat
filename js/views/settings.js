@@ -1,4 +1,5 @@
 // Pengaturan: kalender & wariga, tema, pengingat (Tri Sandya & Rahinan via .ics), backup JSON, tentang.
+import { icon } from '../icons.js';
 import { settings, setSettings, exportBackup, importBackup, resetAll, data } from '../store.js';
 import { REGIONS, sunriseMinutes } from '../sun.js';
 import { PENGALANTAKA_LABEL } from '../engine.js';
@@ -11,7 +12,7 @@ import { esc, toast, shareFile, confirmDialog, isIOS, isStandalone, hm, fmtDate,
 import { rahinanIcs } from './rahinan.js';
 import { agendaIcs } from './agenda.js';
 
-export const APP_VERSION = '1.1.0';
+export const APP_VERSION = '1.2.0';
 
 export function triSandyaIcs(times) {
   const names = ['Pagi', 'Siang', 'Sore'];
@@ -96,7 +97,7 @@ export function render(root, _params, shell) {
     <div class="section-title">Tentang Kalender Bali</div>
     <div class="card pad small stack">
       <p style="margin:0">Pawukon, Sasih (Pengalantaka Eka Sungsang), Rahinan, Dewasa Ayu (Wapatangsada & Alahing Dewasa), Otonan, Piodalan, Dauh Ayu dan Endag Surya dihitung sepenuhnya di perangkat — hasilnya identik dengan mesin aplikasi Android Kalender Bali v0.4.2.</p>
-      <p style="margin:0"><b>Status:</b> ${isStandalone() ? 'Terpasang di Layar Utama ✓' : isIOS() ? 'Dibuka di Safari — ketuk Bagikan › Tambah ke Layar Utama untuk memasang.' : 'Dibuka di browser.'}</p>
+      <p style="margin:0"><b>Status:</b> ${isStandalone() ? `Terpasang di Layar Utama ${icon('check', 't-sage')}` : isIOS() ? 'Dibuka di Safari — ketuk Bagikan › Tambah ke Layar Utama untuk memasang.' : 'Dibuka di browser.'}</p>
       <p style="margin:0"><b>Perbedaan versi iPhone:</b> widget layar utama, sinkronisasi Google Calendar dan Grup Keluarga (E2EE) tidak tersedia di PWA; gantinya gunakan ekspor/impor .ics & backup JSON. Notifikasi pengingat memakai alarm aplikasi Kalender iPhone.</p>
       <p style="margin:0" class="muted">Panduan Awal: label dirangkum otomatis dari Lontar Wariga; selaraskan dengan petunjuk Sulinggih/Pemangku setempat.</p>
     </div>

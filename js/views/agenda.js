@@ -1,4 +1,5 @@
 // Agenda: Otonan keluarga, Piodalan pura, Acara pribadi (+ checklist banten) dan Libur & Cuti.
+import { icon, tile, AGENDA_ICON } from '../icons.js';
 import { dayInfo, today, otonanIndex, otonanBirthEd, nextOtonan, wetonLabel, pawukonByIndex } from '../cal.js';
 import { WUKU, SAPTAWARA, SASIH, toEpochDay, parseIso, isoOf, fromEpochDay } from '../engine.js';
 import { PURA, PURA_FILTERS, filterPura, nextOccurrences } from '../pura.js';
@@ -13,7 +14,6 @@ let tab = 'otonan';
 let liburYear = null;
 const csv = (s) => String(s || '').split(',').map((x) => parseInt(x, 10)).filter((x) => Number.isFinite(x) && x >= 0);
 const REMINDER_OPTS = [14, 7, 3, 1, 0];
-const ICON = { OTONAN: '🎂', PIODALAN: '🛕', EVENT: '📌' };
 
 // ---------- Aturan & kejadian ----------
 export function piodalanRule(p) {
@@ -66,7 +66,7 @@ export function remindersDue(todayEd) {
 export function agendaRow(a, todayEd, due = false) {
   return `<li><button class="row" data-agenda="${a.type}" data-id="${esc(a.id)}" data-ed="${a.ed}">
     <span class="date-badge${a.ed === todayEd ? ' today' : ''}"><span class="d">${fromEpochDay(a.ed).d}</span><span class="m">${HARI_PENDEK[dayInfo(a.ed).dow]}</span></span>
-    <span class="grow"><span class="title">${ICON[a.type]} ${esc(a.title)}</span><div class="meta">${esc(a.sub)}</div></span>
+    <span class="grow"><span class="title">${icon(AGENDA_ICON[a.type][0], 't-' + AGENDA_ICON[a.type][1])} ${esc(a.title)}</span><div class="meta">${esc(a.sub)}</div></span>
     <span class="end">${due ? `<b style="color:var(--primary)">${a.ed === todayEd ? 'Hari ini' : 'H-' + (a.ed - todayEd)}</b>` : esc(relDays(a.ed, todayEd))}</span></button></li>`;
 }
 
@@ -312,7 +312,7 @@ export function openPiodalanForm(p = null, preset = null) {
   const v = p || { uuid: uuid(), templeName: '', location: '', notes: '', ruleType: 'PAWUKON', wukuIndex: 0, saptawaraIndex: 0, sasihNumber: 4, lunarPhase: 'Penanggal', lunarDayNumber: 1, includeMalaSasih: false, reminderEnabled: true, reminderDaysCsv: '7,1,0', bantenTier: '', directorySlug: null, ...(preset || {}) };
   const sasihOpts = SASIH.map((s, i) => `<option value="${i + 1}" ${(v.sasihNumber ?? 1) === i + 1 ? 'selected' : ''}>${esc(s)}</option>`).join('');
   sheet(p ? 'Ubah Piodalan' : 'Jadwal Piodalan', `<form class="form" novalidate>
-    <button type="button" class="btn block" data-act="dir">🛕 Pilih dari Direktori Pura</button>
+    <button type="button" class="btn block" data-act="dir">${icon('candi')} Pilih dari Direktori Pura</button>
     ${field('Nama pura', `<input type="text" name="temple" value="${esc(v.templeName)}" placeholder="mis. Pura Dalem Desa" autocomplete="off">`)}
     ${field('Lokasi', `<input type="text" name="loc" value="${esc(v.location)}" placeholder="Opsional" autocomplete="off">`)}
     ${field('Aturan piodalan', `<select name="rt">
@@ -480,19 +480,19 @@ export function render(root, params, shell) {
       const pw = pawukonByIndex(otonanIndex(o));
       return `<li><button class="row" data-agenda="OTONAN" data-id="${o.uuid}" data-ed="${nx.ed}"><span class="date-badge${nx.ed === t.bali ? ' today' : ''}"><span class="d">${fromEpochDay(nx.ed).d}</span><span class="m">${BULAN[fromEpochDay(nx.ed).m - 1].slice(0, 3)}</span></span>
         <span class="grow"><span class="title">${esc(o.name)}</span><div class="meta">${esc(`${pw.saptawara.name} ${pw.pancawara.name} ${pw.wuku.name}`)}${nx.n != null ? ` · ke-${nx.n}` : ''}</div></span><span class="end">${esc(relDays(nx.ed, t.bali))}</span></button></li>`;
-    }).join('')}</ul>` : '<div class="card"><div class="empty"><span class="big">🎂</span>Belum ada profil Otonan.<br>Catat otonan keluarga untuk pengingat & Dewasa Ayu pemohon.</div></div>');
+    }).join('')}</ul>` : `<div class="card"><div class="empty">${tile('canang', 'gold', 'big')}Belum ada profil Otonan.<br>Catat otonan keluarga untuk pengingat & Dewasa Ayu pemohon.</div></div>`);
   } else if (tab === 'piodalan') {
     const mode = settings().pengalantaka;
     const rows = d.piodalan.map((p) => ({ p, nx: nextOccurrences(piodalanRule(p), t.bali, 1, mode)[0] })).sort((a, b) => (a.nx ?? 1e9) - (b.nx ?? 1e9));
     body = addBtn('Tambah Piodalan', 'piodalan') + `<div class="section-title">Jadwal (${rows.length})<button data-act="dir">Direktori Pura</button></div>` + (rows.length ? `<ul class="list">${rows.map(({ p, nx }) => `<li><button class="row" data-agenda="PIODALAN" data-id="${p.uuid}" data-ed="${nx ?? ''}">
         ${nx != null ? `<span class="date-badge${nx === t.bali ? ' today' : ''}"><span class="d">${fromEpochDay(nx).d}</span><span class="m">${BULAN[fromEpochDay(nx).m - 1].slice(0, 3)}</span></span>` : ''}
         <span class="grow"><span class="title">${esc(p.templeName)}</span><div class="meta">${esc(ruleLabel(p))}</div></span><span class="end">${nx != null ? esc(relDays(nx, t.bali)) : ''}</span></button></li>`).join('')}</ul>`
-      : '<div class="card"><div class="empty"><span class="big">🛕</span>Belum ada jadwal Piodalan.<br>Pilih dari Direktori Pura (44 pura) atau buat aturan sendiri.</div></div>');
+      : `<div class="card"><div class="empty">${tile('candi', 'sage', 'big')}Belum ada jadwal Piodalan.<br>Pilih dari Direktori Pura (44 pura) atau buat aturan sendiri.</div></div>`);
   } else if (tab === 'acara') {
     const up = upcomingAgenda(t.bali - 1, 800).filter((a) => a.type === 'EVENT');
     const upIds = new Set(up.map((a) => a.id));
     const past = d.personalEvents.filter((e) => !upIds.has(e.uuid)).sort((a, b) => b.dateIso.localeCompare(a.dateIso));
-    body = addBtn('Tambah Acara', 'acara') + `<div class="section-title">Mendatang (${up.length})</div>` + (up.length ? `<ul class="list">${up.map((a) => agendaRow(a, t.bali)).join('')}</ul>` : '<div class="card"><div class="empty"><span class="big">📌</span>Belum ada Acara Pribadi mendatang.</div></div>')
+    body = addBtn('Tambah Acara', 'acara') + `<div class="section-title">Mendatang (${up.length})</div>` + (up.length ? `<ul class="list">${up.map((a) => agendaRow(a, t.bali)).join('')}</ul>` : `<div class="card"><div class="empty">${tile('acara', 'terra', 'big')}Belum ada Acara Pribadi mendatang.</div></div>`)
       + (past.length ? `<div class="section-title">Lalu (${past.length})</div><ul class="list">${past.map((e) => agendaRow({ type: 'EVENT', id: e.uuid, ed: parseIso(e.dateIso), title: e.title, sub: EVENT_CATEGORY[e.category] || 'Acara', item: e }, t.bali)).join('')}</ul>` : '');
   } else {
     body = liburHtml(t);

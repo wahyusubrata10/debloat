@@ -1,4 +1,5 @@
 // Pencari Dewasa Ayu (hari baik) & lembar detail evaluasi Alahing Dewasa.
+import { icon, tile } from '../icons.js';
 import { dayInfo, today, otonanIndex, wetonLabel } from '../cal.js';
 import { KEPERLUAN, RATING, PAKEM, PILLAR, PILLAR_STATE, POLARITY, evaluate, explain } from '../dewasa.js';
 import { settings, setSettings, data } from '../store.js';
@@ -33,10 +34,10 @@ export function render(root, params, shell) {
     counts[r.ev.rating]++;
     if (showAll || r.ev.rating === 'SANGAT_BAIK' || r.ev.rating === 'BAIK') results.push({ ed, ...r });
   }
-  shell.setTitle('Dewasa Ayu', `${k.icon} ${k.label} · ${PAKEM[st.pakem].label}`);
+  shell.setTitle('Dewasa Ayu', `${k.label} · ${PAKEM[st.pakem].label}`);
   const otonan = data().otonan;
   let html = `
-    <div class="kep-grid">${KEPERLUAN.map((x) => `<button class="kep ${x.id === kep ? 'on' : ''}" data-k="${x.id}" aria-pressed="${x.id === kep}"><span class="ic">${x.icon}</span><span><span class="t">${esc(x.label)}</span><div class="d">${esc(x.desc)}</div></span></button>`).join('')}</div>
+    <div class="kep-grid">${KEPERLUAN.map((x) => `<button class="kep ${x.id === kep ? 'on' : ''}" data-k="${x.id}" aria-pressed="${x.id === kep}">${tile(x.icon, x.tone, 'ic')}<span><span class="t">${esc(x.label)}</span><div class="d">${esc(x.desc)}</div></span></button>`).join('')}</div>
     <div class="section-title">Opsi</div>
     <div class="card pad stack">
       <div class="segmented">${[1, 3, 6, 12].map((r) => `<button data-r="${r}" class="${range === r ? 'on' : ''}">${r} bulan</button>`).join('')}</div>
@@ -64,11 +65,11 @@ export function render(root, params, shell) {
       <span class="date-badge${ed === t.civil ? ' today' : ''}"><span class="d">${info.d}</span><span class="m">${HARI_PENDEK[info.dow]}</span></span>
       <span class="grow"><span class="title" style="font-size:15px">${esc(wetonLabel(info.pawukon))}</span>
         <div class="meta">${esc(info.saka.lunarText)} · ${esc(info.saka.sasihLabel)}${top ? ' · ' + esc(top) : ''}</div>
-        ${RATING[ev.rating].tag ? `<div class="meta" style="color:var(--good);font-weight:600">✦ ${esc(RATING[ev.rating].tag)}</div>` : ''}</span>
+        ${RATING[ev.rating].tag ? `<div class="meta" style="color:var(--good);font-weight:600">${icon('sparkle')} ${esc(RATING[ev.rating].tag)}</div>` : ''}</span>
       <span class="badge r-${ev.rating}">${RATING[ev.rating].label}</span></button></li>`;
   }
   if (open) html += '</ul>';
-  if (!results.length) html += '<div class="card mt12"><div class="empty"><span class="big">🔍</span>Tidak ada hari Utama/Madya dalam rentang ini. Coba perpanjang rentang atau tampilkan semua.</div></div>';
+  if (!results.length) html += `<div class="card mt12"><div class="empty">${tile('cari', 'terra', 'big')}Tidak ada hari Utama/Madya dalam rentang ini. Coba perpanjang rentang atau tampilkan semua.</div></div>`;
   html += '<p class="small muted center mt16">Panduan Awal: Label dirangkum otomatis dari Lontar Wariga; selaraskan dengan Dauh Ayu, otonan pemohon, dan petunjuk Sulinggih/Pemangku setempat.</p>';
   root.innerHTML = html;
   root.onclick = (e) => {
@@ -105,12 +106,12 @@ export function openDewasaDetail(ed, k) {
   const t = today();
   const html = `
     <div class="card pad">
-      <div class="flex between"><span class="small muted">${kp.icon} ${esc(kp.label)} · ${esc(relDays(ed, t.bali))}</span><span class="badge r-${ev.rating}">${esc(x.badge)}</span></div>
+      <div class="flex between"><span class="small muted">${icon(kp.icon, 't-' + kp.tone)} ${esc(kp.label)} · ${esc(relDays(ed, t.bali))}</span><span class="badge r-${ev.rating}">${esc(x.badge)}</span></div>
       <div style="font-family:var(--font-display);font-size:22px;font-weight:700;margin:6px 0 2px">${esc(x.verdict)}</div>
       <div class="small">${esc(wetonLabel(info.pawukon))} · ${esc(info.saka.lunarText)} · Sasih ${esc(info.saka.sasihLabel)}</div>
       <p style="margin:10px 0 0;font-size:14.5px">${esc(x.summary)}</p>
     </div>
-    <div class="callout ${ev.rating === 'HINDARI' ? 'bad' : ev.rating === 'SANGAT_BAIK' ? 'good' : ''} mt12">${x.aiTag ? `<b>✦ ${esc(x.aiTag)}</b><br>` : ''}${esc(x.aiNote)}</div>
+    <div class="callout ${ev.rating === 'HINDARI' ? 'bad' : ev.rating === 'SANGAT_BAIK' ? 'good' : ''} mt12">${x.aiTag ? `<b>${icon('sparkle')} ${esc(x.aiTag)}</b><br>` : ''}${esc(x.aiNote)}</div>
     <div class="callout info mt8"><b>Alahing Dewasa:</b> ${esc(ev.note)}</div>
     <div class="section-title">Wapatangsada (4 Pilar)</div>
     <div class="pillars">${ev.pillars.map((p) => `<div class="pillar s-${p.state}"><div class="pl">${esc(PILLAR[p.pillar].label)}</div><div class="ps">${esc(PILLAR_STATE[p.state])}</div><div class="ph">${esc(p.highlight)}</div></div>`).join('')}</div>

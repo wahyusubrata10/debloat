@@ -1,4 +1,5 @@
 // Utilitas UI: escaping, format tanggal, sheet, toast, berbagi berkas.
+import { icon } from './icons.js';
 import { fromEpochDay } from './engine.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -40,7 +41,7 @@ export function sheet(title, html, { onMount, wide = false } = {}) {
   wrap.innerHTML = `<div class="sheet-backdrop"></div>
     <section class="sheet${wide ? ' wide' : ''}" role="dialog" aria-modal="true" aria-label="${esc(title)}">
       <div class="sheet-grip" aria-hidden="true"></div>
-      <header class="sheet-head"><h2>${esc(title)}</h2><button class="icon-btn sheet-close" aria-label="Tutup">✕</button></header>
+      <header class="sheet-head"><h2>${esc(title)}</h2><button class="icon-btn sheet-close" aria-label="Tutup">${icon('close')}</button></header>
       <div class="sheet-body">${html}</div>
     </section>`;
   document.body.appendChild(wrap);

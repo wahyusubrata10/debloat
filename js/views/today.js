@@ -1,4 +1,5 @@
 // Beranda "Hari Ini": tanggal Bali efektif (Endag Surya), rahinan, pengingat & agenda terdekat.
+import { icon, moonDot } from '../icons.js';
 import { dayInfo, today, region, wetonLabel } from '../cal.js';
 import { settings, setSettings } from '../store.js';
 import { esc, fmtDate, relDays, hm, isIOS, isStandalone } from '../ui.js';
@@ -35,7 +36,7 @@ export function heroHtml(info, t, st, reg, forceKind = null) {
   const style = f ? ` style="--g1:${f.grad[0]};--g2:${f.grad[1]};--g3:${f.grad[2]};--fb:${f.border};--fa:${f.accent}"` : '';
   return `<section class="hero${f ? ' fest' : ''}"${style}>
       ${f ? `<canvas class="fx" data-fest="${kind}" aria-hidden="true"></canvas>
-      <div class="fest-copy"><div class="kicker">✦ Rahajeng ${esc(kind[0] + kind.slice(1).toLowerCase())}</div>
+      <div class="fest-copy"><div class="kicker">${icon('sparkle')} Rahajeng ${esc(kind[0] + kind.slice(1).toLowerCase())}</div>
       <div class="banner">${esc(f.title)}</div>
       <div class="banner-note">${esc(f.sub(info.saka.year))} · ${esc(f.note)}</div></div>` : '<div class="kicker">Rahina Ring Bali</div>'}
       <div class="greg">${esc(fmtDate(t.bali))}${t.bali !== t.civil ? ' · hari Bali' : ''}</div>
@@ -45,7 +46,7 @@ export function heroHtml(info, t, st, reg, forceKind = null) {
         <span class="pill">Urip ${p.urip}</span>
         <span class="pill">${esc(p.triwara)} · ${esc(p.sadwara)}</span>
         <span class="pill">Ingkel ${esc(p.ingkel.name)}</span>
-        ${info.saka.purnama ? '<span class="pill">🌕 Purnama</span>' : ''}${info.saka.tilem ? '<span class="pill">🌑 Tilem</span>' : ''}
+        ${info.saka.purnama ? `<span class="pill">${moonDot('purnama')}Purnama</span>` : ''}${info.saka.tilem ? `<span class="pill">${moonDot('tilem')}Tilem</span>` : ''}
       </div>
       ${st.endagSurya && reg ? `<div class="note">${t.beforeSunrise
         ? `Sebelum matahari terbit (${hm(t.sunrise)} ${esc(reg.tz)}) — menurut Endag Surya masih terhitung hari ${esc(wetonLabel(info.pawukon))}.`
@@ -73,7 +74,7 @@ export function render(root, _params, shell) {
     ${items.length ? `<ul class="list">${items.map((a) => agendaRow(a, t.bali)).join('')}</ul>` : `<div class="card"><div class="empty">${empty}</div></div>`}`;
 
   root.innerHTML = `
-    ${showInstall ? `<div class="install-banner"><img src="icons/apple-touch-icon.png" alt=""><div class="grow"><b>Pasang di iPhone</b>Ketuk <svg class="share-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg> Bagikan lalu <b style="display:inline;font-size:inherit">Tambah ke Layar Utama</b> agar bisa dipakai offline seperti aplikasi.</div><button class="icon-btn" data-act="dismiss" aria-label="Tutup">✕</button></div>` : ''}
+    ${showInstall ? `<div class="install-banner"><img src="icons/apple-touch-icon.png" alt=""><div class="grow"><b>Pasang di iPhone</b>Ketuk <svg class="share-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg> Bagikan lalu <b style="display:inline;font-size:inherit">Tambah ke Layar Utama</b> agar bisa dipakai offline seperti aplikasi.</div><button class="icon-btn" data-act="dismiss" aria-label="Tutup">${icon('close')}</button></div>` : ''}
     ${heroHtml(info, t, st, reg)}
 
     ${holy.length || civil.holidays.length ? `<div class="section-title">Hari Suci Hari Ini</div>
