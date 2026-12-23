@@ -11,6 +11,8 @@ Bos mengawasi dan mengambil keputusan akhir. Koordinator (sesi utama Claude) mem
 | Produk & Desain | `product-manager` | `cto`, `ui-ux-designer`, `compliance-officer` |
 | Produk & Desain | `ux-researcher` | `product-manager`, `data-analyst` |
 | Produk & Desain | `ui-ux-designer` | `product-manager`, `frontend-engineer`, `customer-support` |
+| Produk & Desain | `product-innovator` | `product-manager`, `novice-investor`, `cto` |
+| Produk & Desain | `motion-designer` | `ui-ux-designer`, `mobile-engineer`, `qa-engineer` |
 | Teknologi | `cto` | `backend-engineer`, `security-engineer`, `sre-engineer` |
 | Teknologi | `backend-engineer` | `cto`, `security-engineer`, `qa-engineer` |
 | Teknologi | `payments-engineer` | `finance-controller`, `security-engineer`, `qa-engineer` |
@@ -22,6 +24,8 @@ Bos mengawasi dan mengambil keputusan akhir. Koordinator (sesi utama Claude) mem
 | Data & AI | `data-engineer` | `data-analyst`, `privacy-officer` |
 | Data & AI | `data-analyst` | `data-engineer`, `fpa-analyst` |
 | Data & AI | `ml-engineer` | `risk-manager`, `data-analyst`, `privacy-officer` |
+| Data & AI | `chart-specialist` | `quant-analyst`, `motion-designer`, `novice-investor` |
+| Data & AI | `quant-analyst` | `data-analyst`, `risk-manager`, `chart-specialist` |
 | Risiko & Kepatuhan | `compliance-officer` | `legal`, `risk-manager` |
 | Risiko & Kepatuhan | `aml-analyst` | `compliance-officer`, `fraud-analyst` |
 | Risiko & Kepatuhan | `risk-manager` | `compliance-officer`, `fpa-analyst` |
@@ -37,6 +41,7 @@ Bos mengawasi dan mengambil keputusan akhir. Koordinator (sesi utama Claude) mem
 | Pertumbuhan | `partnership-manager` | `risk-manager`, `legal`, `cto` |
 | Pelanggan & Operasi | `customer-support` | `product-manager`, `operations-manager`, `compliance-officer` |
 | Pelanggan & Operasi | `operations-manager` | `finance-controller`, `risk-manager`, `customer-support` |
+| Pelanggan & Operasi | `novice-investor` | `ux-researcher`, `ui-ux-designer` |
 
 ## Cara bekerja
 
