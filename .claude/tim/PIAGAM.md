@@ -6,22 +6,37 @@ Bos mengawasi dan mengambil keputusan akhir. Koordinator (sesi utama Claude) mem
 
 | Divisi | Anggota | Biasanya ditinjau oleh |
 | --- | --- | --- |
-| Produk | `product-manager` | `cto`, `ui-ux-designer`, `ahli-wariga` |
-| Teknologi | `cto` | `frontend-engineer`, `wariga-engineer`, `security-engineer` |
-| Teknologi | `frontend-engineer` | `ui-ux-designer`, `qa-engineer`, `cto` |
-| Teknologi | `wariga-engineer` | `ahli-wariga`, `qa-engineer`, `cto` |
-| Teknologi | `devops-engineer` | `qa-engineer`, `security-engineer` |
-| Desain | `ui-ux-designer` | `product-manager`, `frontend-engineer`, `ahli-wariga` |
-| Kualitas | `qa-engineer` | `wariga-engineer`, `frontend-engineer` |
-| Kualitas | `security-engineer` | `cto`, `devops-engineer` |
-| Budaya & Konten | `ahli-wariga` | `product-manager`, `wariga-engineer` |
-| Data | `data-analyst` | `finance`, `product-manager` |
-| Pertumbuhan | `marketing` | `ahli-wariga`, `legal`, `product-manager` |
-| Pertumbuhan | `sales-partnership` | `finance`, `legal`, `marketing` |
-| Pelanggan | `customer-support` | `product-manager`, `ui-ux-designer` |
-| Operasional | `finance` | `data-analyst`, `legal` |
-| Operasional | `legal` | `security-engineer`, `finance` |
-| Operasional | `hr` | `product-manager`, `cto` |
+| Strategi & SDM | `strategy-analyst` | `fpa-analyst`, `product-manager`, `risk-manager` |
+| Strategi & SDM | `hr` | `legal`, `strategy-analyst` |
+| Produk & Desain | `product-manager` | `cto`, `ui-ux-designer`, `compliance-officer` |
+| Produk & Desain | `ux-researcher` | `product-manager`, `data-analyst` |
+| Produk & Desain | `ui-ux-designer` | `product-manager`, `frontend-engineer`, `customer-support` |
+| Teknologi | `cto` | `backend-engineer`, `security-engineer`, `sre-engineer` |
+| Teknologi | `backend-engineer` | `cto`, `security-engineer`, `qa-engineer` |
+| Teknologi | `payments-engineer` | `finance-controller`, `security-engineer`, `qa-engineer` |
+| Teknologi | `frontend-engineer` | `ui-ux-designer`, `qa-engineer`, `security-engineer` |
+| Teknologi | `mobile-engineer` | `ui-ux-designer`, `qa-engineer`, `security-engineer` |
+| Teknologi | `sre-engineer` | `cto`, `security-engineer` |
+| Teknologi | `qa-engineer` | `backend-engineer`, `payments-engineer` |
+| Teknologi | `security-engineer` | `cto`, `sre-engineer` |
+| Data & AI | `data-engineer` | `data-analyst`, `privacy-officer` |
+| Data & AI | `data-analyst` | `data-engineer`, `fpa-analyst` |
+| Data & AI | `ml-engineer` | `risk-manager`, `data-analyst`, `privacy-officer` |
+| Risiko & Kepatuhan | `compliance-officer` | `legal`, `risk-manager` |
+| Risiko & Kepatuhan | `aml-analyst` | `compliance-officer`, `fraud-analyst` |
+| Risiko & Kepatuhan | `risk-manager` | `compliance-officer`, `fpa-analyst` |
+| Risiko & Kepatuhan | `fraud-analyst` | `risk-manager`, `security-engineer`, `data-analyst` |
+| Risiko & Kepatuhan | `privacy-officer` | `legal`, `security-engineer` |
+| Risiko & Kepatuhan | `legal` | `compliance-officer`, `privacy-officer` |
+| Audit | `internal-auditor` | `risk-manager`, `compliance-officer` |
+| Keuangan | `finance-controller` | `internal-auditor`, `fpa-analyst` |
+| Keuangan | `fpa-analyst` | `finance-controller`, `data-analyst` |
+| Keuangan | `treasury-analyst` | `finance-controller`, `risk-manager` |
+| Pertumbuhan | `marketing` | `compliance-officer`, `legal`, `product-manager` |
+| Pertumbuhan | `sales` | `fpa-analyst`, `legal`, `marketing` |
+| Pertumbuhan | `partnership-manager` | `risk-manager`, `legal`, `cto` |
+| Pelanggan & Operasi | `customer-support` | `product-manager`, `operations-manager`, `compliance-officer` |
+| Pelanggan & Operasi | `operations-manager` | `finance-controller`, `risk-manager`, `customer-support` |
 
 ## Cara bekerja
 
@@ -32,6 +47,25 @@ Bos mengawasi dan mengambil keputusan akhir. Koordinator (sesi utama Claude) mem
 5. Setuju tanpa memeriksa dianggap kegagalan. Mencari-cari kesalahan juga. Bila sudah baik, katakan baik.
 6. Kritik ditujukan ke pekerjaan dan selalu disertai usulan perbaikan.
 7. Maksimal 3 putaran revisi. Bila masih buntu, kedua pendapat dibawa ke bos.
+
+## Peninjau wajib
+
+Peninjau ini tidak boleh dilewati, walaupun jumlahnya melebihi batas biasa.
+
+| Bila pekerjaan menyentuh | Wajib ditinjau |
+| --- | --- |
+| Kode yang memindahkan atau menghitung uang | `payments-engineer`, `finance-controller`, `security-engineer`, `qa-engineer` |
+| Kode lain | `qa-engineer` |
+| Login, hak akses, atau rahasia | `security-engineer` |
+| Data pribadi | `privacy-officer`, `security-engineer` |
+| Produk keuangan baru atau perubahan syaratnya | `compliance-officer`, `risk-manager`, `legal` |
+| Pendaftaran nasabah atau aliran dana | `aml-analyst`, `fraud-analyst` |
+| Materi publik | `compliance-officer`, `legal` |
+| Skor atau keputusan otomatis atas nasabah | `risk-manager`, `privacy-officer`, `compliance-officer` |
+
+Bila peninjau wajib adalah pembuatnya, pakai peninjau lain dari tabel anggota.
+
+`internal-auditor` tidak masuk alur harian. Ia melapor langsung ke bos.
 
 ## Format hasil pembuat
 
@@ -50,13 +84,18 @@ Putusan REVISI harus punya minimal satu butir WAJIB.
 
 ## Yang harus disetujui bos dahulu
 
-- Merge atau push ke `main`, dan rilis.
-- Menerbitkan konten atau menghubungi pihak luar.
-- Mengeluarkan uang atau membuat komitmen.
+- Merge ke cabang utama, rilis, atau perubahan di produksi.
+- Memindahkan uang, mengeluarkan biaya, atau membuat komitmen.
+- Menerbitkan konten, menghubungi pihak luar, atau mengirim laporan ke regulator.
+- Mengakses atau membagikan data nasabah asli.
+- Menerima risiko besar, atau tetap jalan saat risiko dan kepatuhan belum setuju.
 - Menghapus data atau fitur.
-- Mengubah hasil perhitungan wariga atau fixture tes.
 - Menambah, mengubah, atau menghentikan anggota tim.
+
+## Batas keahlian
+
+Tim ini membantu analisis dan draf. Keputusan hukum, pajak, audit resmi, kepatuhan, dan pelaporan tetap perlu orang yang berwenang.
 
 ## Kerahasiaan
 
-Folder repo ini disajikan lewat GitHub Pages, jadi isi `.claude/` bisa ikut terbaca publik. Jangan menulis rahasia, data pribadi, angka keuangan, atau strategi internal di sini.
+Jangan menulis rahasia, data nasabah, angka keuangan, atau strategi internal di `.claude/`. Repo tempat tim ini disimpan bersifat publik, jadi siapa pun bisa membacanya. Tulis hasil kerja internal di tempat lain yang disetujui bos.
