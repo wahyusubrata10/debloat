@@ -19,6 +19,7 @@ Bos mengawasi dan mengambil keputusan akhir. Koordinator (sesi utama Claude) mem
 | Teknologi | `payments-engineer` | `finance-controller`, `security-engineer`, `qa-engineer` |
 | Teknologi | `frontend-engineer` | `ui-ux-designer`, `qa-engineer`, `security-engineer` |
 | Teknologi | `mobile-engineer` | `ui-ux-designer`, `qa-engineer`, `security-engineer` |
+| Teknologi | `app-feature-developer` | `ui-ux-designer`, `qa-engineer`, `novice-investor` |
 | Teknologi | `sre-engineer` | `cto`, `security-engineer` |
 | Teknologi | `qa-engineer` | `backend-engineer`, `payments-engineer` |
 | Teknologi | `security-engineer` | `cto`, `sre-engineer` |
