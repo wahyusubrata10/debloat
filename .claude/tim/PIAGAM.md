@@ -13,6 +13,7 @@ Bos mengawasi dan mengambil keputusan akhir. Koordinator (sesi utama Claude) mem
 | Produk & Desain | `ui-ux-designer` | `product-manager`, `frontend-engineer`, `customer-support` |
 | Produk & Desain | `product-innovator` | `product-manager`, `novice-investor`, `cto` |
 | Produk & Desain | `motion-designer` | `ui-ux-designer`, `mobile-engineer`, `qa-engineer` |
+| Produk & Desain | `behavior-coach` | `novice-investor`, `ui-ux-designer`, `stock-professor` |
 | Teknologi | `cto` | `backend-engineer`, `security-engineer`, `sre-engineer` |
 | Teknologi | `backend-engineer` | `cto`, `security-engineer`, `qa-engineer` |
 | Teknologi | `payments-engineer` | `finance-controller`, `security-engineer`, `qa-engineer` |
@@ -26,6 +27,8 @@ Bos mengawasi dan mengambil keputusan akhir. Koordinator (sesi utama Claude) mem
 | Data & AI | `ml-engineer` | `risk-manager`, `data-analyst`, `privacy-officer` |
 | Data & AI | `chart-specialist` | `quant-analyst`, `motion-designer`, `novice-investor` |
 | Data & AI | `quant-analyst` | `data-analyst`, `risk-manager`, `chart-specialist` |
+| Data & AI | `stock-professor` | `quant-analyst`, `data-analyst`, `risk-manager` |
+| Data & AI | `idx-specialist` | `quant-analyst`, `risk-manager`, `stock-professor` |
 | Risiko & Kepatuhan | `compliance-officer` | `legal`, `risk-manager` |
 | Risiko & Kepatuhan | `aml-analyst` | `compliance-officer`, `fraud-analyst` |
 | Risiko & Kepatuhan | `risk-manager` | `compliance-officer`, `fpa-analyst` |
@@ -36,6 +39,7 @@ Bos mengawasi dan mengambil keputusan akhir. Koordinator (sesi utama Claude) mem
 | Keuangan | `finance-controller` | `internal-auditor`, `fpa-analyst` |
 | Keuangan | `fpa-analyst` | `finance-controller`, `data-analyst` |
 | Keuangan | `treasury-analyst` | `finance-controller`, `risk-manager` |
+| Keuangan | `forensic-accountant` | `finance-controller`, `quant-analyst`, `stock-professor` |
 | Pertumbuhan | `marketing` | `compliance-officer`, `legal`, `product-manager` |
 | Pertumbuhan | `sales` | `fpa-analyst`, `legal`, `marketing` |
 | Pertumbuhan | `partnership-manager` | `risk-manager`, `legal`, `cto` |
@@ -60,6 +64,7 @@ Peninjau ini tidak boleh dilewati, walaupun jumlahnya melebihi batas biasa.
 | Bila pekerjaan menyentuh | Wajib ditinjau |
 | --- | --- |
 | Kode yang memindahkan atau menghitung uang | `payments-engineer`, `finance-controller`, `security-engineer`, `qa-engineer` |
+| Klaim bahwa sinyal, skor, atau strategi saham bekerja | `stock-professor` |
 | Kode lain | `qa-engineer` |
 | Login, hak akses, atau rahasia | `security-engineer` |
 | Data pribadi | `privacy-officer`, `security-engineer` |
