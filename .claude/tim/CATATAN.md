@@ -26,3 +26,10 @@ Bila tidak ada pelajaran baru, tulis "tidak ada".
   - Investor awam menemukan hal yang tidak tertangkap uji otomatis: urutan angka yang menyesatkan, dua angka untuk hal yang sama, dan daftar saham di bawah putusan "gagal".
   - Harga hari berjalan bukan harga penutupan. Buang lilin yang belum selesai sebelum menghitung apa pun.
 - Keputusan bos: tampilan harus lurus dan rapi; tim bekerja sendiri tanpa menyuruh bos
+
+## 2026-12-24: bahasa antarmuka dan alat harian
+- Pelajaran:
+  - Bahasa yang terlalu disederhanakan terasa kekanak-kanakan bagi bos. Pakai istilah teknis baku sebagai label, dengan paling banyak satu keterangan pendek di bawahnya.
+  - Mengganti kata di layar ikut mematahkan uji yang mencari kata itu. Perbarui ujinya di putaran yang sama, dan pastikan tiap kegagalan memang soal kata, bukan perilaku.
+  - Fitur yang butuh rahasia dirancang supaya rahasianya tidak lewat percakapan maupun repo.
+- Keputusan bos: istilah teknis di semua layar, terutama screener
