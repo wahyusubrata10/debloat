@@ -44,3 +44,13 @@ Bila tidak ada pelajaran baru, tulis "tidak ada".
   - Setelah beberapa cabang digabung, jalankan lagi seluruh uji lama. Galat yang tidak tampak di tiap cabang baru ketahuan di sana.
   - Uji layar yang gagal saat banyak uji berjalan bersamaan diulang sendirian sebelum disimpulkan.
 - Keputusan bos: pelajari aplikasi sejenis dan buat yang berguna dengan versi sendiri
+
+## 2026-12-25: rapat besar, keputusan posisi, cek sebelum beli, dan susunan layar
+- Tim: tiga pengembang fitur; peninjau: SRE, finance-controller, profesor, security-engineer, QA, investor awam
+- Putaran revisi: 2
+- Pelajaran:
+  - Fitur yang bagus tidak berguna bila datanya terlambat. Periksa dulu seberapa sering jadwal otomatis benar-benar berjalan, bukan seberapa sering dijadwalkan.
+  - Memindahkan isi lebih berguna daripada menambah isi. Layar utama hanya untuk uang dan tindakan; alat dikumpulkan di satu pintu.
+  - Uji yang gagal sesudah layar disusun ulang diperiksa satu per satu. Penandanya disesuaikan hanya bila letaknya memang pindah.
+  - Sebut sebab yang tepat saat angka kosong. "A atau B" membuat pemakai menebak.
+- Keputusan bos: lima usulan rapat disetujui, area entry pindah ke Screener
