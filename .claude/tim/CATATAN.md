@@ -54,3 +54,14 @@ Bila tidak ada pelajaran baru, tulis "tidak ada".
   - Uji yang gagal sesudah layar disusun ulang diperiksa satu per satu. Penandanya disesuaikan hanya bila letaknya memang pindah.
   - Sebut sebab yang tepat saat angka kosong. "A atau B" membuat pemakai menebak.
 - Keputusan bos: lima usulan rapat disetujui, area entry pindah ke Screener
+
+## 2026-12-25: sumber harga cadangan
+- Tim: pengembang utama; peninjau: finance-controller (3 putaran), SRE (2 putaran), QA
+- Putaran revisi: 3
+- Pelajaran:
+  - Data cadangan jarang membawa semua yang dibawa data utama. Daftar dulu yang hilang (volume, dividen, jam), lalu telusuri setiap kalimat yang bergantung padanya.
+  - Harga yang cocok belum tentu harinya cocok. Urutan hari harus dibuktikan, bukan disimpulkan dari angka yang kebetulan sama.
+  - Sumber yang lambat atau tersendat lebih berbahaya daripada yang mati, karena menghabiskan waktu tanpa pernah dianggap gagal. Batasi total waktu tunggu.
+  - Angka yang salah bisa lama tidak ketahuan bila tanggalnya tidak ditampilkan. Setiap seri diperiksa kapan terakhir berisi.
+  - Sebelum mempercayai uji perusakan, pastikan ujinya lolos pada kode yang utuh.
+- Keputusan bos: kerjakan sumber harga cadangan lebih dulu
