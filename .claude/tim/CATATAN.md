@@ -33,3 +33,14 @@ Bila tidak ada pelajaran baru, tulis "tidak ada".
   - Mengganti kata di layar ikut mematahkan uji yang mencari kata itu. Perbarui ujinya di putaran yang sama, dan pastikan tiap kegagalan memang soal kata, bukan perilaku.
   - Fitur yang butuh rahasia dirancang supaya rahasianya tidak lewat percakapan maupun repo.
 - Keputusan bos: istilah teknis di semua layar, terutama screener
+
+## 2026-12-25: tata letak baru, lalu empat alat dari hasil mempelajari aplikasi sejenis
+- Tim: empat pengembang fitur, desainer gerak, desainer UI; peninjau: profesor, finance-controller, idx-specialist, security-engineer, ahli PWA iOS, investor awam, QA
+- Putaran revisi: 3
+- Pelajaran:
+  - Pastikan sumber datanya bisa dijangkau dari tempat aplikasi berjalan sebelum merancang fitur di atasnya. Fitur tanpa sumber yang sah tidak dibuat.
+  - Jumlah yang tampak cocok bisa menyembunyikan rincian yang salah. Satu daftar dibuang karena totalnya mendekati kenyataan, tetapi urutan di dalamnya sering keliru.
+  - Perbaikan bisa melahirkan cacat baru di tempat yang sama. Peninjau yang menemukan masalah memeriksa ulang perbaikannya.
+  - Setelah beberapa cabang digabung, jalankan lagi seluruh uji lama. Galat yang tidak tampak di tiap cabang baru ketahuan di sana.
+  - Uji layar yang gagal saat banyak uji berjalan bersamaan diulang sendirian sebelum disimpulkan.
+- Keputusan bos: pelajari aplikasi sejenis dan buat yang berguna dengan versi sendiri
