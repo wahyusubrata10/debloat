@@ -104,3 +104,13 @@ Bila tidak ada pelajaran baru, tulis "tidak ada".
   - Daftar yang disusun dari ingatan diperiksa ke sumber sebelum terbit. Sebagian kepemilikan ternyata sudah berganti.
   - Uji lama yang gagal karena fitur baru boleh diperbarui harapannya, asal batas yang dijaganya tetap diuji dengan contoh lain.
 - Keputusan bos: jangan berhenti mengembangkan
+
+## 2026-12-26: Panel indikator, Chart Wall, dan Goal planner
+- Tim: pengembang utama; peninjau: spesialis grafik, QA, finance-controller
+- Putaran revisi: 1
+- Pelajaran:
+  - Dua angka yang dibandingkan harus memakai periode yang sama persis. Return indeks 12 bulan kalender tidak setara dengan return saham 250 hari bursa.
+  - Riwayat harga yang sudah dibersihkan di satu layar harus dibersihkan dengan aturan yang sama di semua layar lain.
+  - Garis indikator dibatasi di panelnya. Garis yang masuk ke panel sebelah terbaca sebagai indikator lain.
+  - Periksa dulu apakah fitur sudah ada sebelum membangun. Alat yang tidak muncul di pencarian sama saja dengan tidak ada.
+- Keputusan bos: jangan berhenti mengembangkan
