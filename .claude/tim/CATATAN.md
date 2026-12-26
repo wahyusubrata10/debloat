@@ -65,3 +65,22 @@ Bila tidak ada pelajaran baru, tulis "tidak ada".
   - Angka yang salah bisa lama tidak ketahuan bila tanggalnya tidak ditampilkan. Setiap seri diperiksa kapan terakhir berisi.
   - Sebelum mempercayai uji perusakan, pastikan ujinya lolos pada kode yang utuh.
 - Keputusan bos: kerjakan sumber harga cadangan lebih dulu
+
+## 2026-12-26: Report Card, X-ray, Chart Studio, Daily Brief, dan semua emiten
+- Tim: pengembang utama; peninjau: QA, finance-controller, SRE, spesialis bursa, spesialis grafik, investor awam
+- Putaran revisi: 3
+- Pelajaran:
+  - Keluhan satu saham yang hilang biasanya gejala cakupan data. Perbaiki cakupannya, bukan hanya saham itu.
+  - Angka persen dari dua layar harus memakai dasar yang sama. Tulis dasarnya di satu tempat dan pakai bersama.
+  - Tombol yang sudah lepas dari halaman masih bisa menerima ketukan. Uji ketukan ganda dan ganti layar cepat.
+- Keputusan bos: tampilan gelap diperbaiki, istilah teknis dipakai apa adanya
+
+## 2026-12-26: Analisis saham, laporan keuangan, fair value, dan 145 saham US
+- Tim: pengembang utama; peninjau: profesor (3 putaran), QA (2 putaran)
+- Putaran revisi: 3
+- Pelajaran:
+  - Rasio dari laba yang tidak mewakili menghasilkan kesimpulan yang meyakinkan tetapi salah. Lebih baik angkanya disembunyikan dengan alasan yang jelas.
+  - Data pendukung yang gagal dimuat harus tampil sebagai kegagalan. Hasil yang dihitung tanpa data itu tampak normal dan ikut tersimpan.
+  - Menambah banyak saham baru menambah kata yang bertabrakan dengan bahasa sehari-hari. Uji pencarian dengan kalimat biasa, huruf kecil dan besar.
+  - Usulan peninjau juga bisa terlalu ketat. Jalankan pembandingan dengan versi yang sedang terbit sebelum menerimanya.
+- Keputusan bos: kembangkan terus fitur dan tampilan sekelas aplikasi teratas
