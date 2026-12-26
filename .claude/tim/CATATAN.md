@@ -84,3 +84,23 @@ Bila tidak ada pelajaran baru, tulis "tidak ada".
   - Menambah banyak saham baru menambah kata yang bertabrakan dengan bahasa sehari-hari. Uji pencarian dengan kalimat biasa, huruf kecil dan besar.
   - Usulan peninjau juga bisa terlalu ketat. Jalankan pembandingan dengan versi yang sedang terbit sebelum menerimanya.
 - Keputusan bos: kembangkan terus fitur dan tampilan sekelas aplikasi teratas
+
+## 2026-12-26: Watchlist, Earnings, Compare, Jurnal, Skor fundamental, Event, dan Strategi investor
+- Tim: pengembang utama; peninjau: QA, profesor, finance-controller
+- Putaran revisi: 3
+- Pelajaran:
+  - Kriteria yang datanya kosong bukan kriteria yang lulus. Kriteria inti wajib ada datanya sebelum saham boleh masuk daftar.
+  - Data yang diambil belakangan harus ditempel ulang setiap data utama diganti. Tanpa itu, filternya diam-diam menjadi kosong.
+  - Penanda yang berdekatan digabung terhadap titiknya sendiri. Menggabung terhadap penanda sebelumnya membuat semuanya merambat jadi satu.
+- Keputusan bos: kembangkan besar-besaran, terutama fitur dan tampilan
+
+## 2026-12-26: Chart pattern, Portfolio Builder, serta Tema dan grup usaha
+- Tim: pengembang utama; peninjau: spesialis grafik (2 putaran), profesor, QA, spesialis bursa
+- Putaran revisi: 2
+- Pelajaran:
+  - Klaim "signifikan" diuji dengan pilihan acak. Bila satu dari empat pilihan asal ikut disebut signifikan, pembandingnya yang salah.
+  - Pembanding harus memenuhi syarat data yang sama dengan yang dibandingkan.
+  - Bobot hari ini yang dipakai mundur sudah memuat hasil yang sedang diuji. Tampilkan dengan peringatan, tanpa peringkat.
+  - Daftar yang disusun dari ingatan diperiksa ke sumber sebelum terbit. Sebagian kepemilikan ternyata sudah berganti.
+  - Uji lama yang gagal karena fitur baru boleh diperbarui harapannya, asal batas yang dijaganya tetap diuji dengan contoh lain.
+- Keputusan bos: jangan berhenti mengembangkan
