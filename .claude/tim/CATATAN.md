@@ -196,3 +196,13 @@ Bila tidak ada pelajaran baru, tulis "tidak ada".
   - Di Safari iOS, slider hanya menerima jari yang mendarat di gagangnya. Gagang minimal 44 px.
   - Awalan kelas CSS baru dicek dulu supaya tidak bentrok dengan layar lain.
 - Keputusan bos: kotak keputusan dianggap terlalu bergaya AI dan sudah diganti tipografi. Selebihnya menunggu tanggapan
+
+### 2026-12-30, tombol share saham
+- Hasil: gambar teknikal (Lengkap dan Ringkas) beserta caption, dibuat di HP dari halaman saham. Template disetujui bos sebelum dibangun
+- Tim: koordinator membuat, ahli PWA iOS dan QA meninjau, 2 putaran, keduanya SETUJU
+- Pelajaran:
+  - Gambar untuk orang lain hanya boleh memuat data pasar. Bandingkan hasilnya dengan HP kosong untuk membuktikan data pribadi tidak ikut.
+  - Uji gambar pada semua saham, bukan contoh. Harga yang diam, harga ratusan ribu, dan perubahan ribuan persen baru terlihat di sana.
+  - Siapkan berkas sebelum tombol ditekan. Menu share iPhone hanya terbuka langsung dari ketukan.
+  - Kolom teks yang tingginya mengikuti isi bisa membuat layar melompat saat mengetik. Kembalikan posisi gulirnya.
+- Keputusan bos: Ask Sabana tidak dikerjakan
