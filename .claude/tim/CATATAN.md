@@ -180,4 +180,19 @@ Bila tidak ada pelajaran baru, tulis "tidak ada".
   - Data yang hilang ditulis kosong, bukan dibuang. Membuangnya membuat catatan tampak lebih baik dari kenyataan.
   - Hasil yang disimpan permanen harus menunggu semua sumbernya lengkap.
   - Kanvas yang hanya diketuk jangan memblokir geser antar tab.
-- Keputusan bos: menunggu tanggapan
+- Keputusan bos: bos lalu meminta tiga proyek besar berikutnya dikerjakan semua.
+
+## 2026-12-30: Analyst Desk, Chart Twin, dan Strategy Lab
+
+- Tim: koordinator membangun; peninjau: profesor pasar modal, penguji (QA), ahli PWA iOS
+- Putaran revisi: 2 untuk Analyst Desk, 1 untuk Chart Twin, 1 untuk Strategy Lab
+- Hasil: tiga fitur besar, masing-masing dengan rekam jejak dan batasnya di layar yang sama.
+- Pelajaran:
+  - Tampilan yang meyakinkan bukan bukti. Bandingkan dengan versi acaknya, lalu tulis hasilnya di layar, juga kalau hasilnya mengecewakan.
+  - Rata-rata yang bagus bisa menutupi tahun yang buruk. Tampilkan hasil per tahun.
+  - Hasil backtest wajib didampingi angka untuk saham yang ramai diperdagangkan.
+  - Batas keberuntungan harus menghitung semua percobaan, termasuk yang dilakukan tim sebelum fitur jadi.
+  - Yang tampil hari ini harus memakai syarat yang sama persis dengan yang diuji.
+  - Di Safari iOS, slider hanya menerima jari yang mendarat di gagangnya. Gagang minimal 44 px.
+  - Awalan kelas CSS baru dicek dulu supaya tidak bentrok dengan layar lain.
+- Keputusan bos: kotak keputusan dianggap terlalu bergaya AI dan sudah diganti tipografi. Selebihnya menunggu tanggapan
