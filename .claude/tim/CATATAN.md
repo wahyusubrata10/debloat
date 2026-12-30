@@ -167,4 +167,17 @@ Bila tidak ada pelajaran baru, tulis "tidak ada".
   - Pakai bahan yang sama dengan layar lain supaya angkanya tidak bertentangan.
   - Pembanding harus berasal dari sumber lain. Hasil "0 meleset" dari sumber yang sama tidak membuktikan apa-apa.
   - Uji putar layar dengan perubahan ukuran beruntun, bukan sekali.
+- Keputusan bos: puas. Bos lalu meminta proyek besar berikutnya.
+
+## 2026-12-30: Bagger
+
+- Tim: koordinator membangun; peninjau: profesor pasar modal, penguji (QA), ahli PWA iOS
+- Putaran revisi: 3 untuk profesor, 2 untuk QA, 2 untuk iOS
+- Hasil: tab baru di bar bawah aplikasi, dengan rekam jejak yang tampil di layar yang sama.
+- Pelajaran:
+  - Tampilkan risiko di layar yang sama dengan peluang. Angka yang bagus sendirian menyesatkan.
+  - Kalimat penjelas harus diuji untuk semua pilihan, bukan hanya pilihan bawaan. Dua kalimat ternyata salah di pilihan lain.
+  - Data yang hilang ditulis kosong, bukan dibuang. Membuangnya membuat catatan tampak lebih baik dari kenyataan.
+  - Hasil yang disimpan permanen harus menunggu semua sumbernya lengkap.
+  - Kanvas yang hanya diketuk jangan memblokir geser antar tab.
 - Keputusan bos: menunggu tanggapan
