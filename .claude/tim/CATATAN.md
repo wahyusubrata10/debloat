@@ -125,9 +125,9 @@ Bila tidak ada pelajaran baru, tulis "tidak ada".
   - Semua skrip halaman berbagi satu ruang nama. Nama yang dipakai dua kali mematikan satu berkas tanpa pesan di layar; sekarang ada uji otomatisnya.
 - Keputusan bos: lanjut mengembangkan
 
-## 2026-12-30: Pairs, Fear & Greed, Stress test, dan Dividend screener
+## 2026-12-30: Pairs, Fear & Greed, Stress test, Dividend screener, Trailing stop, dan Anchored VWAP
 - Tim: pengembang utama; peninjau: profesor pasar modal, QA
-- Putaran revisi: 2
+- Putaran revisi: 3
 - Pelajaran:
   - Hasil yang signifikan sebelum biaya bisa habis setelah biaya. Hitung biayanya di pipeline dan tulis angka bersihnya.
   - Dua layar yang memakai rumus yang sama bisa salah bersama. Cocokkan juga dengan harga yang tampil di layar.
@@ -135,4 +135,8 @@ Bila tidak ada pelajaran baru, tulis "tidak ada".
   - "Belum cukup data untuk diuji" tidak sama dengan "tidak signifikan". Tulis keduanya secara terpisah.
   - Rentang ketidakpastian dihitung menurut jumlah saham, dan tidak ditampilkan di luar data yang pernah terjadi.
   - Pola yang baru terlihat setelah pengumuman tidak bisa dibeli lebih dulu. Uji ulang dengan tanggal yang sudah diketahui di muka.
+  - Cap waktu Yahoo untuk kurs mengikuti awal hari di London. Selama musim panas tanggalnya mundur sehari, jadi periksa tanggal tiap sumber di dua musim.
+  - Return di sekitar ex-date harus memuat dividennya. Tanpa itu, penurunan harga di ex-date terbaca sebagai rugi.
+  - Tahun sebelum listing bukan tahun tanpa dividen. Kosongkan, jangan dihitung nol.
+  - Harga stop yang sudah ditembus bukan harga jual lagi. Hitung P/L dari last price.
 - Keputusan bos: lanjut mengembangkan
