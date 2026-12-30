@@ -154,4 +154,17 @@ Bila tidak ada pelajaran baru, tulis "tidak ada".
   - Uji gabungan peristiwa, bukan hanya satu per satu. Tiga kesalahan baru terlihat saat digabung.
   - Setelah menambah pengaman baru, pastikan pengaman lama masih menyala di keadaan yang sama.
   - Skor tanpa data harus dibatasi, bukan dibiarkan memakai komponen yang tersisa.
-- Keputusan bos: menunggu, soal enam ide dan penggantian layar lama
+- Keputusan bos: tidak puas, belum ada ide yang membanggakan. Enam ide ditunda.
+
+## 2026-12-30: Market Canvas
+
+- Tim: koordinator membangun; peninjau: penguji (QA) dan ahli PWA iOS
+- Putaran revisi: 3 untuk QA, 3 untuk iOS
+- Hasil: satu fitur besar yang dibangun langsung dengan data asli, bukan daftar usulan.
+- Pelajaran:
+  - Menyaring ide dengan tiga penguji yang semuanya melihat risiko menyisakan ide yang aman saja. Sertakan penilai yang mencari kebaruan.
+  - Periksa jarak antarbaris data sumber. Permintaan bulanan dijawab mingguan untuk sebagian saham.
+  - Pakai bahan yang sama dengan layar lain supaya angkanya tidak bertentangan.
+  - Pembanding harus berasal dari sumber lain. Hasil "0 meleset" dari sumber yang sama tidak membuktikan apa-apa.
+  - Uji putar layar dengan perubahan ukuran beruntun, bukan sekali.
+- Keputusan bos: menunggu tanggapan
