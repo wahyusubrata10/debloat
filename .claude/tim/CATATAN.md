@@ -140,3 +140,18 @@ Bila tidak ada pelajaran baru, tulis "tidak ada".
   - Tahun sebelum listing bukan tahun tanpa dividen. Kosongkan, jangan dihitung nol.
   - Harga stop yang sudah ditembus bukan harga jual lagi. Hitung P/L dari last price.
 - Keputusan bos: lanjut mengembangkan
+
+## 2026-12-30: idea fest dan perbaikan batas rugi
+
+- Tim: inovator produk, investor awam, profesor pasar modal, desainer, pengembang fitur; penguji: pelatih perilaku, manajer risiko, CTO
+- Putaran revisi: 2 untuk ide, 3 untuk perbaikan
+- Hasil: 30 ide menjadi 16 kandidat, 6 terpilih. Urutan nilainya dan alasan yang gugur dilaporkan ke bos.
+- Pelajaran:
+  - Pengusul tidak ikut menilai. Tiga penguji dengan sudut berbeda menggugurkan ide yang disukai pengusulnya.
+  - Menguji ide memakai aplikasi yang berjalan sekaligus menemukan cacat lama. Sediakan waktu untuk memperbaikinya sebelum membangun yang baru.
+  - Batas rugi dihitung dari average setelah fee dan dividen, bukan dari last price.
+  - Dividen melekat pada lembar yang dipegang. Hitung berjalan bersama jual, tambah beli, dan stock split.
+  - Uji gabungan peristiwa, bukan hanya satu per satu. Tiga kesalahan baru terlihat saat digabung.
+  - Setelah menambah pengaman baru, pastikan pengaman lama masih menyala di keadaan yang sama.
+  - Skor tanpa data harus dibatasi, bukan dibiarkan memakai komponen yang tersisa.
+- Keputusan bos: menunggu, soal enam ide dan penggantian layar lama
