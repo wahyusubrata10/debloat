@@ -117,10 +117,22 @@ Bila tidak ada pelajaran baru, tulis "tidak ada".
 
 ## 2026-12-30: Candlestick pattern, Technical scan, dan rating multi-timeframe
 - Tim: pengembang utama; peninjau: spesialis grafik, profesor pasar modal, QA
-- Putaran revisi: 1
+- Putaran revisi: 3
 - Pelajaran:
   - Sinyal yang unggul atas rata-rata pasar belum tentu berguna. Bandingkan juga dengan saham yang trennya serupa, karena sering kali yang unggul adalah trennya.
   - Batas signifikansi harus sama ketat untuk hasil baik dan hasil buruk.
   - Tren sebelum sebuah pattern diukur sebelum candle pertamanya, bukan ikut menghitung pattern itu sendiri.
   - Semua skrip halaman berbagi satu ruang nama. Nama yang dipakai dua kali mematikan satu berkas tanpa pesan di layar; sekarang ada uji otomatisnya.
+- Keputusan bos: lanjut mengembangkan
+
+## 2026-12-30: Pairs, Fear & Greed, Stress test, dan Dividend screener
+- Tim: pengembang utama; peninjau: profesor pasar modal, QA
+- Putaran revisi: 2
+- Pelajaran:
+  - Hasil yang signifikan sebelum biaya bisa habis setelah biaya. Hitung biayanya di pipeline dan tulis angka bersihnya.
+  - Dua layar yang memakai rumus yang sama bisa salah bersama. Cocokkan juga dengan harga yang tampil di layar.
+  - Satuan harga simpanan berbeda antar emiten. Bagi dengan pembaginya di satu fungsi, bukan di tiap pemakai.
+  - "Belum cukup data untuk diuji" tidak sama dengan "tidak signifikan". Tulis keduanya secara terpisah.
+  - Rentang ketidakpastian dihitung menurut jumlah saham, dan tidak ditampilkan di luar data yang pernah terjadi.
+  - Pola yang baru terlihat setelah pengumuman tidak bisa dibeli lebih dulu. Uji ulang dengan tanggal yang sudah diketahui di muka.
 - Keputusan bos: lanjut mengembangkan
