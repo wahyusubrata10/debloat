@@ -114,3 +114,13 @@ Bila tidak ada pelajaran baru, tulis "tidak ada".
   - Garis indikator dibatasi di panelnya. Garis yang masuk ke panel sebelah terbaca sebagai indikator lain.
   - Periksa dulu apakah fitur sudah ada sebelum membangun. Alat yang tidak muncul di pencarian sama saja dengan tidak ada.
 - Keputusan bos: jangan berhenti mengembangkan
+
+## 2026-12-30: Candlestick pattern, Technical scan, dan rating multi-timeframe
+- Tim: pengembang utama; peninjau: spesialis grafik, profesor pasar modal, QA
+- Putaran revisi: 1
+- Pelajaran:
+  - Sinyal yang unggul atas rata-rata pasar belum tentu berguna. Bandingkan juga dengan saham yang trennya serupa, karena sering kali yang unggul adalah trennya.
+  - Batas signifikansi harus sama ketat untuk hasil baik dan hasil buruk.
+  - Tren sebelum sebuah pattern diukur sebelum candle pertamanya, bukan ikut menghitung pattern itu sendiri.
+  - Semua skrip halaman berbagi satu ruang nama. Nama yang dipakai dua kali mematikan satu berkas tanpa pesan di layar; sekarang ada uji otomatisnya.
+- Keputusan bos: lanjut mengembangkan
