@@ -206,3 +206,16 @@ Bila tidak ada pelajaran baru, tulis "tidak ada".
   - Siapkan berkas sebelum tombol ditekan. Menu share iPhone hanya terbuka langsung dari ketukan.
   - Kolom teks yang tingginya mengikuti isi bisa membuat layar melompat saat mengetik. Kembalikan posisi gulirnya.
 - Keputusan bos: Ask Sabana tidak dikerjakan
+
+### 2026-12-31, Screener swing, fase Bagger, Overview pasar, volume spike, kartu akumulasi
+- Hasil: preset swing dengan filter likuiditas, fase dan metrik risiko di Bagger, Overview di menu Pasar, Volume spike dan Smart Alert, serta kartu Accumulation / Distribution. Pre-market Radar diuji dan tidak dibangun karena keunggulannya habis oleh biaya transaksi
+- Tim: koordinator membuat; profesor saham, QA, dan ahli PWA iOS meninjau, 2 putaran. Sembilan butir wajib, semuanya dikerjakan
+- Pelajaran:
+  - Hari bervolume nol serentak di banyak saham adalah lubang sumber data, bukan kejadian pasar. Buang dulu sebelum menghitung frekuensi.
+  - Angka hasil uji hanya boleh tampil pada saham yang memenuhi syarat ujinya.
+  - "Sepekan" di media bisa berarti lima hari bursa, bukan pekan kalender.
+  - Berkas yang ditolak tidak boleh diminta ulang dari fungsi gambar tanpa jeda.
+  - Push iOS punya batas sekitar 10 detik. Ambil berkas tambahan bersamaan, dengan batas waktu pendek.
+  - Penunggu kedua pada permintaan yang sedang berjalan juga harus dipanggil saat selesai.
+- Risiko: push saat sinyal lemah dan pemilih asli iOS belum dibuktikan di iPhone sungguhan
+- Keputusan bos: tidak ada yang tertunda
