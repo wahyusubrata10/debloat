@@ -219,3 +219,16 @@ Bila tidak ada pelajaran baru, tulis "tidak ada".
   - Penunggu kedua pada permintaan yang sedang berjalan juga harus dipanggil saat selesai.
 - Risiko: push saat sinyal lemah dan pemilih asli iOS belum dibuktikan di iPhone sungguhan
 - Keputusan bos: tidak ada yang tertunda
+
+### 2026-12-31, edge metrics dan Kill Switch
+- Hasil: Stealth Absorption, Trap Risk, Laggard Radar, Anchored Accumulation Cost, rotasi free float, dan Kill Switch portofolio, sesuai spesifikasi bos
+- Tim: koordinator membuat; profesor saham, QA, dan ahli PWA iOS meninjau, 2 putaran. Tiga belas butir wajib, semuanya dikerjakan
+- Pelajaran:
+  - Peringatan otomatis juga perlu rekam jejak. Kill Switch dari AVWAP dan Trap Risk tidak terbukti mendahului penurunan, jadi layar menyebutnya dan acuan jual tetap stop loss.
+  - Dua fitur bisa saling membantah. Kandidat di satu daftar jangan sampai menyalakan peringatan di layar lain.
+  - Sinyal dari berkas terpisah harus tahu umur datanya sendiri.
+  - Bagian yang muncul belakangan di atas posisi baca membuat layar melompat. Geser gulirannya sama banyak.
+  - Input file harus dikosongkan setelah dipakai, supaya berkas yang sama bisa dipilih lagi.
+  - Bila uji WebKit mendadak gagal, coba versi lama dulu. Kali ini penyebabnya mesin uji, bukan aplikasi.
+- Risiko: select, share, dan pemilih berkas asli iOS belum dibuktikan di iPhone sungguhan
+- Keputusan bos: tidak ada yang tertunda
